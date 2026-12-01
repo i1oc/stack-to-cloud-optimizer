@@ -1,0 +1,36 @@
+{
+  "format_version": 1,
+  "name": "Example stack",
+  "description": "Example stack from section 2 of the model document, split into two independent projects.",
+
+  "projects": [
+    {
+      "name": "Web",
+      "horizon_months": 12,
+      "programs": [
+        {"name": "Web API",     "type": "service", "cpu": 2, "ram_gb": 4,  "copies": 3, "divisible": true, "separate_copies": true},
+        {"name": "Database",    "type": "service", "cpu": 4, "ram_gb": 32},
+        {"name": "Redis cache", "type": "service", "cpu": 1, "ram_gb": 8},
+        {"name": "Monitoring",  "type": "service", "cpu": 1, "ram_gb": 2},
+        {"name": "Nightly ETL", "type": "job",     "cpu": 8, "ram_gb": 16,
+         "duration_h": 2, "runs": {"times": 365, "every_months": 12},
+         "deadline_h": 6, "interruptible": true, "checkpoint_h": null}
+      ],
+      "keep_apart": [["Database", "Web API"]],
+      "place_with": [["Redis cache", "Web API"]]
+    },
+    {
+      "name": "AI",
+      "horizon_months": 24,
+      "programs": [
+        {"name": "LLM 8B serving", "type": "service", "cpu": 8,  "ram_gb": 32, "gpu": 1, "vram_gb": 24,
+         "copies": 4, "divisible": false, "separate_copies": true},
+        {"name": "Fine-tuning",    "type": "job",     "cpu": 16, "ram_gb": 64, "gpu": 1, "vram_gb": 80,
+         "duration_h": 40, "runs": {"times": 4, "every_months": 12},
+         "deadline_h": 72, "interruptible": true, "checkpoint_h": 2}
+      ],
+      "keep_apart": [],
+      "place_with": []
+    }
+  ]
+}

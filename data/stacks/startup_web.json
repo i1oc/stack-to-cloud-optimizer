@@ -1,0 +1,25 @@
+{
+  "format_version": 1,
+  "name": "Startup web (SaaS)",
+  "description": "B2B SaaS startup planning its infrastructure for the 24 months between two funding rounds. Base API layer always on, a weekday peak layer, background workers, a replicated PostgreSQL database kept apart from the public API, a Redis cache next to the API, monitoring and a nightly backup/ETL.",
+  "projects": [
+    {
+      "name": "Startup web",
+      "horizon_months": 24,
+      "programs": [
+        {"name": "Web API",            "type": "service", "cpu": 2, "ram_gb": 4,  "copies": 3, "separate_copies": true},
+        {"name": "Web API peak",       "type": "job",     "cpu": 2, "ram_gb": 4,  "copies": 3, "simultaneous": true,
+         "duration_h": 10, "runs": {"times": 22, "every_months": 1}, "deadline_h": 12, "interruptible": false},
+        {"name": "Background workers", "type": "service", "cpu": 2, "ram_gb": 4,  "copies": 2},
+        {"name": "PostgreSQL",         "type": "service", "cpu": 4, "ram_gb": 32, "copies": 2, "separate_copies": true},
+        {"name": "Redis cache",        "type": "service", "cpu": 1, "ram_gb": 8},
+        {"name": "Monitoring",         "type": "service", "cpu": 2, "ram_gb": 8},
+        {"name": "Nightly backup ETL", "type": "job",     "cpu": 4, "ram_gb": 16,
+         "duration_h": 1, "runs": {"times": 365, "every_months": 12}, "deadline_h": 6,
+         "interruptible": true, "checkpoint_h": null}
+      ],
+      "keep_apart": [["PostgreSQL", "Web API"]],
+      "place_with": [["Redis cache", "Web API"]]
+    }
+  ]
+}

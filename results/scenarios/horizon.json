@@ -1,0 +1,1475 @@
+{
+  "analysis": "horizon",
+  "run_at": "2026-11-16T16:35:04",
+  "catalog": {
+    "provider": "Azure",
+    "region": "westeurope",
+    "currency": "EUR",
+    "query_date": "2026-11-09",
+    "source": "https://prices.azure.com/api/retail/prices (Linux, retail prices); specs and assumptions: data/catalogs/specs/azure_westeurope_specs.json",
+    "speed_reference": {
+      "cpu": "D4s_v5",
+      "gpu": "NVIDIA A10"
+    },
+    "illustrative_prices": false,
+    "path": "data/catalogs/azure_westeurope.json"
+  },
+  "results": {
+    "startup_web": [
+      {
+        "Z1": 2985.4432508732543,
+        "Z2": 0.0,
+        "annualised": 11941.77300349302,
+        "cost_by_plan": {
+          "on_demand": 2981.9129999999996,
+          "spot": 3.5302508732542908
+        },
+        "reservations": [],
+        "assignment": [
+          {
+            "program": "Web API",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 2
+          },
+          {
+            "program": "Web API",
+            "machine": "D4s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Web API peak",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 3
+          },
+          {
+            "program": "Background workers",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 2
+          },
+          {
+            "program": "PostgreSQL",
+            "machine": "E4s_v5",
+            "plan": "on_demand",
+            "copies": 2
+          },
+          {
+            "program": "Redis cache",
+            "machine": "D4s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monitoring",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Nightly backup ETL",
+            "machine": "D4s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 3
+      },
+      {
+        "Z1": 5970.886501746509,
+        "Z2": 0.0,
+        "annualised": 11941.77300349302,
+        "cost_by_plan": {
+          "on_demand": 5963.825999999999,
+          "spot": 7.0605017465085815
+        },
+        "reservations": [],
+        "assignment": [
+          {
+            "program": "Web API",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 2
+          },
+          {
+            "program": "Web API",
+            "machine": "D4s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Web API peak",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 3
+          },
+          {
+            "program": "Background workers",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 2
+          },
+          {
+            "program": "PostgreSQL",
+            "machine": "E4s_v5",
+            "plan": "on_demand",
+            "copies": 2
+          },
+          {
+            "program": "Redis cache",
+            "machine": "D4s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monitoring",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Nightly backup ETL",
+            "machine": "D4s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 6
+      },
+      {
+        "Z1": 7479.376232619763,
+        "Z2": 6855.77748,
+        "annualised": 9972.501643493018,
+        "cost_by_plan": {
+          "on_demand": 613.008,
+          "reserved_1y": 6855.777480000001,
+          "spot": 10.59075261976287
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_1y",
+            "count": 1
+          },
+          {
+            "machine": "D4s_v5",
+            "plan": "reserved_1y",
+            "count": 3
+          },
+          {
+            "machine": "E4s_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Web API",
+            "machine": "D4s_v5",
+            "plan": "reserved_1y",
+            "copies": 3
+          },
+          {
+            "program": "Web API peak",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 3
+          },
+          {
+            "program": "Background workers",
+            "machine": "D4s_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "PostgreSQL",
+            "machine": "E4s_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Redis cache",
+            "machine": "D4s_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Monitoring",
+            "machine": "D2s_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Nightly backup ETL",
+            "machine": "D4s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 9
+      },
+      {
+        "Z1": 7687.242483493017,
+        "Z2": 6855.77748,
+        "annualised": 7687.242483493017,
+        "cost_by_plan": {
+          "on_demand": 817.3439999999999,
+          "reserved_1y": 6855.777480000001,
+          "spot": 14.121003493017163
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_1y",
+            "count": 1
+          },
+          {
+            "machine": "D4s_v5",
+            "plan": "reserved_1y",
+            "count": 3
+          },
+          {
+            "machine": "E4s_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Web API",
+            "machine": "D2s_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Web API",
+            "machine": "D4s_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Web API peak",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 3
+          },
+          {
+            "program": "Background workers",
+            "machine": "D4s_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "PostgreSQL",
+            "machine": "E4s_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Redis cache",
+            "machine": "D4s_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Monitoring",
+            "machine": "D4s_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Nightly backup ETL",
+            "machine": "D4s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 12
+      },
+      {
+        "Z1": 14207.792494366273,
+        "Z2": 13168.46124,
+        "annualised": 11366.233995493018,
+        "cost_by_plan": {
+          "on_demand": 1021.6800000000001,
+          "reserved_3y": 13168.46124,
+          "spot": 17.651254366271452
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 3
+          },
+          {
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Web API",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Web API",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Web API peak",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 3
+          },
+          {
+            "program": "Background workers",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Background workers",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "PostgreSQL",
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Redis cache",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Monitoring",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Nightly backup ETL",
+            "machine": "D4s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 15
+      },
+      {
+        "Z1": 14415.658745239527,
+        "Z2": 13168.46124,
+        "annualised": 9610.439163493018,
+        "cost_by_plan": {
+          "on_demand": 1226.016,
+          "reserved_3y": 13168.46124,
+          "spot": 21.18150523952574
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 3
+          },
+          {
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Web API",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Web API",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Web API peak",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 3
+          },
+          {
+            "program": "Background workers",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Background workers",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "PostgreSQL",
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Redis cache",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Monitoring",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Nightly backup ETL",
+            "machine": "D4s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 18
+      },
+      {
+        "Z1": 14623.524996112781,
+        "Z2": 13168.46124,
+        "annualised": 8356.299997778731,
+        "cost_by_plan": {
+          "on_demand": 1430.3519999999999,
+          "reserved_3y": 13168.46124,
+          "spot": 24.711756112780034
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "D4s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Web API",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Web API",
+            "machine": "D4s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Web API",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Web API peak",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 3
+          },
+          {
+            "program": "Background workers",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "PostgreSQL",
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Redis cache",
+            "machine": "D4s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Monitoring",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Nightly backup ETL",
+            "machine": "D4s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 21
+      },
+      {
+        "Z1": 14831.391246986035,
+        "Z2": 13168.46124,
+        "annualised": 7415.695623493018,
+        "cost_by_plan": {
+          "on_demand": 1634.6879999999999,
+          "reserved_3y": 13168.46124,
+          "spot": 28.242006986034326
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 3
+          },
+          {
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Web API",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Web API",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Web API peak",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 3
+          },
+          {
+            "program": "Background workers",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Background workers",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "PostgreSQL",
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Redis cache",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Monitoring",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Nightly backup ETL",
+            "machine": "D4s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 24
+      },
+      {
+        "Z1": 15247.123748732543,
+        "Z2": 13168.46124,
+        "annualised": 6098.849499493018,
+        "cost_by_plan": {
+          "on_demand": 2043.3600000000001,
+          "reserved_3y": 13168.46124,
+          "spot": 35.302508732542904
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 3
+          },
+          {
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Web API",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Web API",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Web API peak",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 3
+          },
+          {
+            "program": "Background workers",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Background workers",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "PostgreSQL",
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Redis cache",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Monitoring",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Nightly backup ETL",
+            "machine": "D4s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 30
+      },
+      {
+        "Z1": 15662.856250479053,
+        "Z2": 13168.46124,
+        "annualised": 5220.952083493018,
+        "cost_by_plan": {
+          "on_demand": 2452.032,
+          "reserved_3y": 13168.46124,
+          "spot": 42.36301047905148
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 3
+          },
+          {
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Web API",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Web API",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Web API peak",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 3
+          },
+          {
+            "program": "Background workers",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Background workers",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "PostgreSQL",
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Redis cache",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Monitoring",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Nightly backup ETL",
+            "machine": "D4s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 36
+      },
+      {
+        "Z1": 29247.049992225562,
+        "Z2": 26336.92248,
+        "annualised": 8356.299997778731,
+        "cost_by_plan": {
+          "on_demand": 2860.7039999999997,
+          "reserved_3y": 26336.92248,
+          "spot": 49.42351222556007
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "D4s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Web API",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Web API",
+            "machine": "D4s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Web API",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Web API peak",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 3
+          },
+          {
+            "program": "Background workers",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "PostgreSQL",
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Redis cache",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Monitoring",
+            "machine": "D4s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Nightly backup ETL",
+            "machine": "D4s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 42
+      },
+      {
+        "Z1": 29662.78249397207,
+        "Z2": 26336.92248,
+        "annualised": 7415.695623493018,
+        "cost_by_plan": {
+          "on_demand": 3269.3759999999997,
+          "reserved_3y": 26336.92248,
+          "spot": 56.48401397206865
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 3
+          },
+          {
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Web API",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Web API",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Web API peak",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 3
+          },
+          {
+            "program": "Background workers",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Background workers",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "PostgreSQL",
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Redis cache",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Monitoring",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Nightly backup ETL",
+            "machine": "D4s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 48
+      }
+    ],
+    "ml_team": [
+      {
+        "Z1": 16572.10209842347,
+        "Z2": 0.0,
+        "annualised": 66288.40839369388,
+        "cost_by_plan": {
+          "on_demand": 16357.11,
+          "spot": 214.99209842347034
+        },
+        "reservations": [],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "on_demand",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 3
+      },
+      {
+        "Z1": 33144.20419684694,
+        "Z2": 0.0,
+        "annualised": 66288.40839369388,
+        "cost_by_plan": {
+          "on_demand": 32714.22,
+          "spot": 429.9841968469407
+        },
+        "reservations": [],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "on_demand",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 6
+      },
+      {
+        "Z1": 42519.38813527041,
+        "Z2": 41874.41184,
+        "annualised": 56692.51751369388,
+        "cost_by_plan": {
+          "reserved_1y": 41874.41184,
+          "spot": 644.9762952704111
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 9
+      },
+      {
+        "Z1": 42734.38023369388,
+        "Z2": 41874.41184,
+        "annualised": 42734.38023369388,
+        "cost_by_plan": {
+          "reserved_1y": 41874.41184,
+          "spot": 859.9683936938814
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 12
+      },
+      {
+        "Z1": 82860.51049211735,
+        "Z2": 0.0,
+        "annualised": 66288.40839369388,
+        "cost_by_plan": {
+          "on_demand": 81785.55,
+          "spot": 1074.9604921173518
+        },
+        "reservations": [],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "on_demand",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 15
+      },
+      {
+        "Z1": 84896.93435054083,
+        "Z2": 83606.98176000001,
+        "annualised": 56597.95623369389,
+        "cost_by_plan": {
+          "reserved_3y": 83606.98176000001,
+          "spot": 1289.9525905408223
+        },
+        "reservations": [
+          {
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 18
+      },
+      {
+        "Z1": 85111.9264489643,
+        "Z2": 83606.98176000001,
+        "annualised": 48635.38654226532,
+        "cost_by_plan": {
+          "reserved_3y": 83606.98176000001,
+          "spot": 1504.9446889642925
+        },
+        "reservations": [
+          {
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 21
+      },
+      {
+        "Z1": 85326.91854738777,
+        "Z2": 83606.98176000001,
+        "annualised": 42663.45927369389,
+        "cost_by_plan": {
+          "reserved_3y": 83606.98176000001,
+          "spot": 1719.9367873877627
+        },
+        "reservations": [
+          {
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 24
+      },
+      {
+        "Z1": 85756.90274423471,
+        "Z2": 83606.98176000001,
+        "annualised": 34302.76109769389,
+        "cost_by_plan": {
+          "reserved_3y": 83606.98176000001,
+          "spot": 2149.9209842347036
+        },
+        "reservations": [
+          {
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 30
+      },
+      {
+        "Z1": 86186.88694108166,
+        "Z2": 83606.98176000001,
+        "annualised": 28728.962313693883,
+        "cost_by_plan": {
+          "reserved_3y": 83606.98176000001,
+          "spot": 2579.9051810816445
+        },
+        "reservations": [
+          {
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 36
+      },
+      {
+        "Z1": 170223.8528979286,
+        "Z2": 167213.96352000002,
+        "annualised": 48635.38654226532,
+        "cost_by_plan": {
+          "reserved_3y": 167213.96352000002,
+          "spot": 3009.889377928585
+        },
+        "reservations": [
+          {
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 42
+      },
+      {
+        "Z1": 170653.83709477555,
+        "Z2": 167213.96352000002,
+        "annualised": 42663.45927369389,
+        "cost_by_plan": {
+          "reserved_3y": 167213.96352000002,
+          "spot": 3439.8735747755254
+        },
+        "reservations": [
+          {
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "P": 48
+      }
+    ]
+  }
+}

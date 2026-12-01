@@ -1,0 +1,4466 @@
+{
+  "stack": "Startup web (SaaS)",
+  "stack_file": "data/stacks/startup_web.json",
+  "catalog": {
+    "provider": "Azure",
+    "region": "westeurope",
+    "currency": "EUR",
+    "query_date": "2026-11-09",
+    "source": "https://prices.azure.com/api/retail/prices (Linux, retail prices); specs and assumptions: data/catalogs/specs/azure_westeurope_specs.json",
+    "speed_reference": {
+      "cpu": "D4s_v5",
+      "gpu": "NVIDIA A10"
+    },
+    "illustrative_prices": false,
+    "path": "data/catalogs/azure_westeurope.json"
+  },
+  "options": {
+    "commitment_curve": {
+      "compute": true,
+      "step_eur": 1.0
+    }
+  },
+  "solver": {
+    "name": "gurobi_direct",
+    "time_limit_s": 300,
+    "mip_gap": 0.0001,
+    "threads": 0,
+    "show_log": false
+  },
+  "run_at": "2026-11-28T20:44:28",
+  "projects": [
+    {
+      "project": "Startup web",
+      "optimum": {
+        "project": "Startup web",
+        "P": 24,
+        "H": 17520,
+        "Z1": 14831.391246986035,
+        "Z2": 13168.46124,
+        "assignment": [
+          {
+            "program": "Web API",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Web API",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Web API peak",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 3
+          },
+          {
+            "program": "Background workers",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Background workers",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "PostgreSQL",
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Redis cache",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Monitoring",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Nightly backup ETL",
+            "machine": "D4s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 3,
+            "terms": 1,
+            "cost": 3215.56824
+          },
+          {
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "count": 1,
+            "terms": 1,
+            "cost": 4286.5570800000005
+          },
+          {
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "count": 2,
+            "terms": 1,
+            "cost": 5666.33592
+          }
+        ],
+        "service_machines": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "index": 1,
+            "programs": {
+              "Web API": 1
+            },
+            "cpu_used": 2,
+            "cpu": 2,
+            "ram_used": 4,
+            "ram": 8
+          },
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "index": 2,
+            "programs": {
+              "Background workers": 1
+            },
+            "cpu_used": 2,
+            "cpu": 2,
+            "ram_used": 4,
+            "ram": 8
+          },
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "index": 3,
+            "programs": {
+              "Web API": 1
+            },
+            "cpu_used": 2,
+            "cpu": 2,
+            "ram_used": 4,
+            "ram": 8
+          },
+          {
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "index": 1,
+            "programs": {
+              "Web API": 1,
+              "Background workers": 1,
+              "Redis cache": 1,
+              "Monitoring": 1
+            },
+            "cpu_used": 7,
+            "cpu": 8,
+            "ram_used": 24,
+            "ram": 32
+          },
+          {
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "index": 1,
+            "programs": {
+              "PostgreSQL": 1
+            },
+            "cpu_used": 4,
+            "cpu": 4,
+            "ram_used": 32,
+            "ram": 32
+          },
+          {
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "index": 2,
+            "programs": {
+              "PostgreSQL": 1
+            },
+            "cpu_used": 4,
+            "cpu": 4,
+            "ram_used": 32,
+            "ram": 32
+          }
+        ],
+        "service_machine_count": {
+          "D2s_v5 | reserved_3y": 3,
+          "D8s_v5 | reserved_3y": 1,
+          "E4s_v5 | reserved_3y": 2
+        },
+        "cost_by_plan": {
+          "on_demand": 1634.6879999999999,
+          "reserved_3y": 13168.46124,
+          "spot": 28.242006986034326
+        },
+        "status": "optimal"
+      },
+      "baselines": {
+        "naive": {
+          "Z1": 24004.296999999995,
+          "Z2": 0.0,
+          "description": "Each copy on its own machine, on demand"
+        },
+        "all_on_demand": {
+          "Z1": 24007.801,
+          "Z2": 0,
+          "description": "Shared machines, on demand only"
+        },
+        "per_program": {
+          "Z1": 14832.258486986033,
+          "Z2": 13169.32848,
+          "description": "Best plan for each program, no sharing between programs"
+        }
+      },
+      "curve": {
+        "project": "Startup web",
+        "P": 24,
+        "points": [
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 14831.391246986035,
+            "Z2": 13168.46124,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 2
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "copies": 2
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "count": 3,
+                "terms": 1,
+                "cost": 3215.56824
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 4286.5570800000005
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "count": 2,
+                "terms": 1,
+                "cost": 5666.33592
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Monitoring": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 8,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 3,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Background workers": 2,
+                  "Redis cache": 1
+                },
+                "cpu_used": 7,
+                "cpu": 8,
+                "ram_used": 20,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 2,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | reserved_3y": 3,
+              "D8s_v5 | reserved_3y": 1,
+              "E4s_v5 | reserved_3y": 2
+            },
+            "cost_by_plan": {
+              "on_demand": 1634.6879999999999,
+              "reserved_3y": 13168.46124,
+              "spot": 28.242006986034326
+            },
+            "budget": null,
+            "flexibility_price": null
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 15567.599166986036,
+            "Z2": 12096.605160000001,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 2
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "copies": 2
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "count": 2,
+                "terms": 1,
+                "cost": 2143.71216
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 4286.5570800000005
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "count": 2,
+                "terms": 1,
+                "cost": 5666.33592
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Monitoring": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 8,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Background workers": 2,
+                  "Redis cache": 1
+                },
+                "cpu_used": 7,
+                "cpu": 8,
+                "ram_used": 20,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 2,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 1,
+              "D2s_v5 | reserved_3y": 2,
+              "D8s_v5 | reserved_3y": 1,
+              "E4s_v5 | reserved_3y": 2
+            },
+            "cost_by_plan": {
+              "on_demand": 3442.752,
+              "reserved_3y": 12096.605160000001,
+              "spot": 28.242006986034326
+            },
+            "budget": 13167.46124,
+            "flexibility_price": 0.6868533320256961
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 16303.807086986035,
+            "Z2": 11024.749080000001,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Background workers",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "copies": 2
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1071.85608
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 4286.5570800000005
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "count": 2,
+                "terms": 1,
+                "cost": 5666.33592
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Background workers": 1,
+                  "Redis cache": 1,
+                  "Monitoring": 1
+                },
+                "cpu_used": 7,
+                "cpu": 8,
+                "ram_used": 24,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 2,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 2,
+              "D2s_v5 | reserved_3y": 1,
+              "D8s_v5 | reserved_3y": 1,
+              "E4s_v5 | reserved_3y": 2
+            },
+            "cost_by_plan": {
+              "on_demand": 5250.816,
+              "reserved_3y": 11024.749080000001,
+              "spot": 28.242006986034326
+            },
+            "budget": 12095.605160000001,
+            "flexibility_price": 0.6868533320256943
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 16779.431286986033,
+            "Z2": 10335.293280000002,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 2
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "count": 3,
+                "terms": 1,
+                "cost": 3215.56824
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 4286.5570800000005
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 2833.16796
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Monitoring": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 8,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 3,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Background workers": 2,
+                  "Redis cache": 1
+                },
+                "cpu_used": 7,
+                "cpu": 8,
+                "ram_used": 20,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | reserved_3y": 3,
+              "D8s_v5 | reserved_3y": 1,
+              "E4s_v5 | on_demand": 1,
+              "E4s_v5 | reserved_3y": 1
+            },
+            "cost_by_plan": {
+              "on_demand": 6415.896,
+              "reserved_3y": 10335.293280000002,
+              "spot": 28.242006986034326
+            },
+            "budget": 11023.749080000001,
+            "flexibility_price": 0.6898545200431973
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 17040.015006986036,
+            "Z2": 9952.893,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 2
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "copies": 2
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 4286.5570800000005
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "count": 2,
+                "terms": 1,
+                "cost": 5666.33592
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Monitoring": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 8,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 3,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Background workers": 2,
+                  "Redis cache": 1
+                },
+                "cpu_used": 7,
+                "cpu": 8,
+                "ram_used": 20,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 2,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 3,
+              "D8s_v5 | reserved_3y": 1,
+              "E4s_v5 | reserved_3y": 2
+            },
+            "cost_by_plan": {
+              "on_demand": 7058.88,
+              "reserved_3y": 9952.893,
+              "spot": 28.242006986034326
+            },
+            "budget": 10334.293280000002,
+            "flexibility_price": 0.6814422834627664
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 17515.639206986034,
+            "Z2": 9263.4372,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 2
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 2143.71216
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 4286.5570800000005
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 2833.16796
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1
+                },
+                "cpu_used": 3,
+                "cpu": 4,
+                "ram_used": 12,
+                "ram": 16
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Background workers": 2,
+                  "Monitoring": 1
+                },
+                "cpu_used": 8,
+                "cpu": 8,
+                "ram_used": 20,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 1,
+              "D4s_v5 | reserved_3y": 1,
+              "D8s_v5 | reserved_3y": 1,
+              "E4s_v5 | on_demand": 1,
+              "E4s_v5 | reserved_3y": 1
+            },
+            "cost_by_plan": {
+              "on_demand": 8223.96,
+              "reserved_3y": 9263.4372,
+              "spot": 28.242006986034326
+            },
+            "budget": 9951.893,
+            "flexibility_price": 0.6898545200431973
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 17777.090166986036,
+            "Z2": 8881.90416,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "copies": 2
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1071.85608
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 2143.71216
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "count": 2,
+                "terms": 1,
+                "cost": 5666.33592
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 3,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 4,
+                "programs": {
+                  "Monitoring": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 8,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1
+                },
+                "cpu_used": 3,
+                "cpu": 4,
+                "ram_used": 12,
+                "ram": 16
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 2,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 4,
+              "D2s_v5 | reserved_3y": 1,
+              "D4s_v5 | reserved_3y": 1,
+              "E4s_v5 | reserved_3y": 2
+            },
+            "cost_by_plan": {
+              "on_demand": 8866.944,
+              "reserved_3y": 8881.90416,
+              "spot": 28.242006986034326
+            },
+            "budget": 9262.4372,
+            "flexibility_price": 0.6852642696422878
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 18251.847126986035,
+            "Z2": 8191.581120000001,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Background workers",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1071.85608
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 4286.5570800000005
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 2833.16796
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Background workers": 1,
+                  "Redis cache": 1,
+                  "Monitoring": 1
+                },
+                "cpu_used": 7,
+                "cpu": 8,
+                "ram_used": 24,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 2,
+              "D2s_v5 | reserved_3y": 1,
+              "D8s_v5 | reserved_3y": 1,
+              "E4s_v5 | on_demand": 1,
+              "E4s_v5 | reserved_3y": 1
+            },
+            "cost_by_plan": {
+              "on_demand": 10032.024,
+              "reserved_3y": 8191.581120000001,
+              "spot": 28.242006986034326
+            },
+            "budget": 8880.90416,
+            "flexibility_price": 0.6877315872290736
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 18513.298086986033,
+            "Z2": 7810.0480800000005,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "copies": 2
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 2143.71216
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "count": 2,
+                "terms": 1,
+                "cost": 5666.33592
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Monitoring": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 8,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 3,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 4,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 5,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1
+                },
+                "cpu_used": 3,
+                "cpu": 4,
+                "ram_used": 12,
+                "ram": 16
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 2,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 5,
+              "D4s_v5 | reserved_3y": 1,
+              "E4s_v5 | reserved_3y": 2
+            },
+            "cost_by_plan": {
+              "on_demand": 10675.008,
+              "reserved_3y": 7810.0480800000005,
+              "spot": 28.242006986034326
+            },
+            "budget": 8190.581120000001,
+            "flexibility_price": 0.6852642696422783
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 18727.471326986033,
+            "Z2": 7502.125320000001,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Background workers",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "count": 3,
+                "terms": 1,
+                "cost": 3215.56824
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 4286.5570800000005
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 2,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 3,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Background workers": 1,
+                  "Redis cache": 1,
+                  "Monitoring": 1
+                },
+                "cpu_used": 7,
+                "cpu": 8,
+                "ram_used": 24,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | reserved_3y": 3,
+              "D8s_v5 | reserved_3y": 1,
+              "E4s_v5 | on_demand": 2
+            },
+            "cost_by_plan": {
+              "on_demand": 11197.104,
+              "reserved_3y": 7502.125320000001,
+              "spot": 28.242006986034326
+            },
+            "budget": 7809.0480800000005,
+            "flexibility_price": 0.6955420898409732
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 18988.055046986035,
+            "Z2": 7119.725040000001,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 2
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 4286.5570800000005
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 2833.16796
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Monitoring": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 8,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 3,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Background workers": 2,
+                  "Redis cache": 1
+                },
+                "cpu_used": 7,
+                "cpu": 8,
+                "ram_used": 20,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 3,
+              "D8s_v5 | reserved_3y": 1,
+              "E4s_v5 | on_demand": 1,
+              "E4s_v5 | reserved_3y": 1
+            },
+            "cost_by_plan": {
+              "on_demand": 11840.088,
+              "reserved_3y": 7119.725040000001,
+              "spot": 28.242006986034326
+            },
+            "budget": 7501.125320000001,
+            "flexibility_price": 0.6814422834627696
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 19251.258006986034,
+            "Z2": 6738.192000000001,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "copies": 2
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1071.85608
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "count": 2,
+                "terms": 1,
+                "cost": 5666.33592
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 3,
+                "programs": {
+                  "Monitoring": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 8,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 4,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1
+                },
+                "cpu_used": 3,
+                "cpu": 4,
+                "ram_used": 12,
+                "ram": 16
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 2,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 4,
+              "D2s_v5 | reserved_3y": 1,
+              "D4s_v5 | on_demand": 1,
+              "E4s_v5 | reserved_3y": 2
+            },
+            "cost_by_plan": {
+              "on_demand": 12484.824,
+              "reserved_3y": 6738.192000000001,
+              "spot": 28.242006986034326
+            },
+            "budget": 7118.725040000001,
+            "flexibility_price": 0.6898562703769994
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 19463.679246986034,
+            "Z2": 6430.2692400000005,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 2
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 2143.71216
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 4286.5570800000005
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1
+                },
+                "cpu_used": 3,
+                "cpu": 4,
+                "ram_used": 12,
+                "ram": 16
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Background workers": 2,
+                  "Monitoring": 1
+                },
+                "cpu_used": 8,
+                "cpu": 8,
+                "ram_used": 20,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 1,
+              "D4s_v5 | reserved_3y": 1,
+              "D8s_v5 | reserved_3y": 1,
+              "E4s_v5 | on_demand": 2
+            },
+            "cost_by_plan": {
+              "on_demand": 13005.168,
+              "reserved_3y": 6430.2692400000005,
+              "spot": 28.242006986034326
+            },
+            "budget": 6737.192000000001,
+            "flexibility_price": 0.6898523512844565
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 19725.130224472694,
+            "Z2": 6048.736171303488,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1071.85608
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 2143.71216
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 2833.16796
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 3,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 4,
+                "programs": {
+                  "Monitoring": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 8,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1
+                },
+                "cpu_used": 3,
+                "cpu": 4,
+                "ram_used": 12,
+                "ram": 16
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 4,
+              "D2s_v5 | reserved_3y": 1,
+              "D4s_v5 | reserved_3y": 1,
+              "E4s_v5 | on_demand": 1,
+              "E4s_v5 | reserved_3y": 1
+            },
+            "cost_by_plan": {
+              "on_demand": 13648.152,
+              "reserved_3y": 6048.7362,
+              "spot": 28.242006986034326
+            },
+            "budget": 6429.2692400000005,
+            "flexibility_price": 0.6852642639336439
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 19987.46594223008,
+            "Z2": 5666.335890968638,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D8s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Background workers",
+                "machine": "D8s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "copies": 2
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D8s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D8s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "count": 2,
+                "terms": 1,
+                "cost": 5666.33592
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 3,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Background workers": 1,
+                  "Redis cache": 1,
+                  "Monitoring": 1
+                },
+                "cpu_used": 7,
+                "cpu": 8,
+                "ram_used": 24,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 2,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 3,
+              "D8s_v5 | on_demand": 1,
+              "E4s_v5 | reserved_3y": 2
+            },
+            "cost_by_plan": {
+              "on_demand": 14292.888,
+              "reserved_3y": 5666.33592,
+              "spot": 28.242006986034326
+            },
+            "budget": 6047.736171303488,
+            "flexibility_price": 0.6860238636009105
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 20199.887166986035,
+            "Z2": 5358.41316,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Background workers",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1071.85608
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 4286.5570800000005
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Background workers": 1,
+                  "Redis cache": 1,
+                  "Monitoring": 1
+                },
+                "cpu_used": 7,
+                "cpu": 8,
+                "ram_used": 24,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 2,
+              "D2s_v5 | reserved_3y": 1,
+              "D8s_v5 | reserved_3y": 1,
+              "E4s_v5 | on_demand": 2
+            },
+            "cost_by_plan": {
+              "on_demand": 14813.232,
+              "reserved_3y": 5358.41316,
+              "spot": 28.242006986034326
+            },
+            "budget": 5665.335890968638,
+            "flexibility_price": 0.6898523668185795
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 20461.338126986033,
+            "Z2": 4976.88012,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 2143.71216
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 2833.16796
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 3,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 4,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 5,
+                "programs": {
+                  "Monitoring": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 8,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1
+                },
+                "cpu_used": 3,
+                "cpu": 4,
+                "ram_used": 12,
+                "ram": 16
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 5,
+              "D4s_v5 | reserved_3y": 1,
+              "E4s_v5 | on_demand": 1,
+              "E4s_v5 | reserved_3y": 1
+            },
+            "cost_by_plan": {
+              "on_demand": 15456.215999999999,
+              "reserved_3y": 4976.88012,
+              "spot": 28.242006986034326
+            },
+            "budget": 5357.41316,
+            "flexibility_price": 0.6852642696422783
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 20936.095086986035,
+            "Z2": 4286.5570800000005,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Background workers",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 4286.5570800000005
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 3,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Background workers": 1,
+                  "Redis cache": 1,
+                  "Monitoring": 1
+                },
+                "cpu_used": 7,
+                "cpu": 8,
+                "ram_used": 24,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 3,
+              "D8s_v5 | reserved_3y": 1,
+              "E4s_v5 | on_demand": 2
+            },
+            "cost_by_plan": {
+              "on_demand": 16621.296,
+              "reserved_3y": 4286.5570800000005,
+              "spot": 28.242006986034326
+            },
+            "budget": 4975.88012,
+            "flexibility_price": 0.6877315872290789
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 21199.29796405248,
+            "Z2": 3905.024009155151,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1071.85608
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 2833.16796
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Monitoring": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 8,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 3,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 4,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1
+                },
+                "cpu_used": 3,
+                "cpu": 4,
+                "ram_used": 12,
+                "ram": 16
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 4,
+              "D2s_v5 | reserved_3y": 1,
+              "D4s_v5 | on_demand": 1,
+              "E4s_v5 | on_demand": 1,
+              "E4s_v5 | reserved_3y": 1
+            },
+            "cost_by_plan": {
+              "on_demand": 17266.032,
+              "reserved_3y": 3905.0240400000002,
+              "spot": 28.242006986034326
+            },
+            "budget": 4285.5570800000005,
+            "flexibility_price": 0.6898559972366726
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 21673.170246986036,
+            "Z2": 3215.56824,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1071.85608
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 2143.71216
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 3,
+                "programs": {
+                  "Monitoring": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 8,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 4,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1
+                },
+                "cpu_used": 3,
+                "cpu": 4,
+                "ram_used": 12,
+                "ram": 16
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 4,
+              "D2s_v5 | reserved_3y": 1,
+              "D4s_v5 | reserved_3y": 1,
+              "E4s_v5 | on_demand": 2
+            },
+            "cost_by_plan": {
+              "on_demand": 18429.359999999997,
+              "reserved_3y": 3215.56824,
+              "spot": 28.242006986034326
+            },
+            "budget": 3904.024009155151,
+            "flexibility_price": 0.6873135364640328
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 21935.505966986035,
+            "Z2": 2833.16796,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 2833.16796
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 3,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 4,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 5,
+                "programs": {
+                  "Monitoring": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 8,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1
+                },
+                "cpu_used": 3,
+                "cpu": 4,
+                "ram_used": 12,
+                "ram": 16
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 5,
+              "D4s_v5 | on_demand": 1,
+              "E4s_v5 | on_demand": 1,
+              "E4s_v5 | reserved_3y": 1
+            },
+            "cost_by_plan": {
+              "on_demand": 19074.095999999998,
+              "reserved_3y": 2833.16796,
+              "spot": 28.242006986034326
+            },
+            "budget": 3214.56824,
+            "flexibility_price": 0.6860238700662019
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 22409.378187149632,
+            "Z2": 2143.7121273881476,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 2143.71216
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 3,
+                "programs": {
+                  "Monitoring": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 8,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 4,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 5,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1
+                },
+                "cpu_used": 3,
+                "cpu": 4,
+                "ram_used": 12,
+                "ram": 16
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 5,
+              "D4s_v5 | reserved_3y": 1,
+              "E4s_v5 | on_demand": 2
+            },
+            "cost_by_plan": {
+              "on_demand": 20237.423999999995,
+              "reserved_3y": 2143.71216,
+              "spot": 28.242006986034326
+            },
+            "budget": 2832.16796,
+            "flexibility_price": 0.6873133821617493
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 23147.338086986034,
+            "Z2": 1071.85608,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D8s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Background workers",
+                "machine": "D8s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D8s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D8s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1071.85608
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Background workers": 1,
+                  "Redis cache": 1,
+                  "Monitoring": 1
+                },
+                "cpu_used": 7,
+                "cpu": 8,
+                "ram_used": 24,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 2,
+              "D2s_v5 | reserved_3y": 1,
+              "D8s_v5 | on_demand": 1,
+              "E4s_v5 | on_demand": 2
+            },
+            "cost_by_plan": {
+              "on_demand": 22047.239999999998,
+              "reserved_3y": 1071.85608,
+              "spot": 28.242006986034326
+            },
+            "budget": 2142.7121273881476,
+            "flexibility_price": 0.6884878819638426
+          },
+          {
+            "project": "Startup web",
+            "P": 24,
+            "H": 17520,
+            "Z1": 23883.546006986035,
+            "Z2": 0.0,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D8s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Web API peak",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 3
+              },
+              {
+                "program": "Background workers",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Background workers",
+                "machine": "D8s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "PostgreSQL",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D8s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D8s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Nightly backup ETL",
+                "machine": "D4s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 3,
+                "programs": {
+                  "Background workers": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D8s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Background workers": 1,
+                  "Redis cache": 1,
+                  "Monitoring": 1
+                },
+                "cpu_used": 7,
+                "cpu": 8,
+                "ram_used": 24,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "PostgreSQL": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 3,
+              "D8s_v5 | on_demand": 1,
+              "E4s_v5 | on_demand": 2
+            },
+            "cost_by_plan": {
+              "on_demand": 23855.304,
+              "spot": 28.242006986034326
+            },
+            "budget": 1070.85608,
+            "flexibility_price": 0.6868533320256958
+          }
+        ],
+        "complete": true
+      }
+    }
+  ]
+}

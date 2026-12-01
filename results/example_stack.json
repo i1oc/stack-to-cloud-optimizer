@@ -1,0 +1,1729 @@
+{
+  "stack": "Example stack",
+  "stack_file": "data/stacks/example_stack.json",
+  "catalog": {
+    "provider": "Azure",
+    "region": "westeurope",
+    "currency": "EUR",
+    "query_date": "2026-11-09",
+    "source": "https://prices.azure.com/api/retail/prices (Linux, retail prices); specs and assumptions: data/catalogs/specs/azure_westeurope_specs.json",
+    "speed_reference": {
+      "cpu": "D4s_v5",
+      "gpu": "NVIDIA A10"
+    },
+    "illustrative_prices": false,
+    "path": "data/catalogs/azure_westeurope.json"
+  },
+  "options": {
+    "commitment_curve": {
+      "compute": true,
+      "step_eur": 1.0
+    }
+  },
+  "solver": {
+    "name": "gurobi_direct",
+    "time_limit_s": 300,
+    "mip_gap": 0.0001,
+    "threads": 0,
+    "show_log": false
+  },
+  "run_at": "2026-11-28T19:53:12",
+  "projects": [
+    {
+      "project": "Web",
+      "optimum": {
+        "project": "Web",
+        "P": 12,
+        "H": 8760,
+        "Z1": 3764.6543737509865,
+        "Z2": 3707.52108,
+        "assignment": [
+          {
+            "program": "Web API",
+            "machine": "D2s_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Web API",
+            "machine": "D4s_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Database",
+            "machine": "E4s_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Redis cache",
+            "machine": "D4s_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Monitoring",
+            "machine": "D4s_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Nightly ETL",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_1y",
+            "count": 2,
+            "terms": 1,
+            "cost": 1116.74232
+          },
+          {
+            "machine": "D4s_v5",
+            "plan": "reserved_1y",
+            "count": 1,
+            "terms": 1,
+            "cost": 1115.8488
+          },
+          {
+            "machine": "E4s_v5",
+            "plan": "reserved_1y",
+            "count": 1,
+            "terms": 1,
+            "cost": 1474.92996
+          }
+        ],
+        "service_machines": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_1y",
+            "index": 1,
+            "programs": {
+              "Web API": 1
+            },
+            "cpu_used": 2,
+            "cpu": 2,
+            "ram_used": 4,
+            "ram": 8
+          },
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_1y",
+            "index": 2,
+            "programs": {
+              "Web API": 1
+            },
+            "cpu_used": 2,
+            "cpu": 2,
+            "ram_used": 4,
+            "ram": 8
+          },
+          {
+            "machine": "D4s_v5",
+            "plan": "reserved_1y",
+            "index": 1,
+            "programs": {
+              "Web API": 1,
+              "Redis cache": 1,
+              "Monitoring": 1
+            },
+            "cpu_used": 4,
+            "cpu": 4,
+            "ram_used": 14,
+            "ram": 16
+          },
+          {
+            "machine": "E4s_v5",
+            "plan": "reserved_1y",
+            "index": 1,
+            "programs": {
+              "Database": 1
+            },
+            "cpu_used": 4,
+            "cpu": 4,
+            "ram_used": 32,
+            "ram": 32
+          }
+        ],
+        "service_machine_count": {
+          "D2s_v5 | reserved_1y": 2,
+          "D4s_v5 | reserved_1y": 1,
+          "E4s_v5 | reserved_1y": 1
+        },
+        "cost_by_plan": {
+          "reserved_1y": 3707.52108,
+          "spot": 57.1332937509864
+        },
+        "status": "optimal"
+      },
+      "baselines": {
+        "naive": {
+          "Z1": 7212.1810000000005,
+          "Z2": 0.0,
+          "description": "Each copy on its own machine, on demand"
+        },
+        "all_on_demand": {
+          "Z1": 6309.025000000001,
+          "Z2": 0,
+          "description": "Shared machines, on demand only"
+        },
+        "per_program": {
+          "Z1": 4323.919053750986,
+          "Z2": 4266.78576,
+          "description": "Best plan for each program, no sharing between programs"
+        }
+      },
+      "curve": {
+        "project": "Web",
+        "P": 12,
+        "points": [
+          {
+            "project": "Web",
+            "P": 12,
+            "H": 8760,
+            "Z1": 3764.6543737509865,
+            "Z2": 3707.52108,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Database",
+                "machine": "E4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Nightly ETL",
+                "machine": "D8s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "count": 2,
+                "terms": 1,
+                "cost": 1116.74232
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1115.8488
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_1y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1474.92996
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1,
+                  "Monitoring": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 14,
+                "ram": 16
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_1y",
+                "index": 1,
+                "programs": {
+                  "Database": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | reserved_1y": 2,
+              "D4s_v5 | reserved_1y": 1,
+              "E4s_v5 | reserved_1y": 1
+            },
+            "cost_by_plan": {
+              "reserved_1y": 3707.52108,
+              "spot": 57.1332937509864
+            },
+            "budget": null,
+            "flexibility_price": null
+          },
+          {
+            "project": "Web",
+            "P": 12,
+            "H": 8760,
+            "Z1": 4110.315213750986,
+            "Z2": 3149.14992,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Database",
+                "machine": "E4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Nightly ETL",
+                "machine": "D8s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "count": 1,
+                "terms": 1,
+                "cost": 558.37116
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1115.8488
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_1y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1474.92996
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1,
+                  "Monitoring": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 14,
+                "ram": 16
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_1y",
+                "index": 1,
+                "programs": {
+                  "Database": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 1,
+              "D2s_v5 | reserved_1y": 1,
+              "D4s_v5 | reserved_1y": 1,
+              "E4s_v5 | reserved_1y": 1
+            },
+            "cost_by_plan": {
+              "on_demand": 904.032,
+              "reserved_1y": 3149.14992,
+              "spot": 57.1332937509864
+            },
+            "budget": 3706.52108,
+            "flexibility_price": 0.6190521014731482
+          },
+          {
+            "project": "Web",
+            "P": 12,
+            "H": 8760,
+            "Z1": 4455.9760537509865,
+            "Z2": 2590.77876,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Database",
+                "machine": "E4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Nightly ETL",
+                "machine": "D8s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1115.8488
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_1y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1474.92996
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1,
+                  "Monitoring": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 14,
+                "ram": 16
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_1y",
+                "index": 1,
+                "programs": {
+                  "Database": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 2,
+              "D4s_v5 | reserved_1y": 1,
+              "E4s_v5 | reserved_1y": 1
+            },
+            "cost_by_plan": {
+              "on_demand": 1808.064,
+              "reserved_1y": 2590.77876,
+              "spot": 57.1332937509864
+            },
+            "budget": 3148.14992,
+            "flexibility_price": 0.6190521014731504
+          },
+          {
+            "project": "Web",
+            "P": 12,
+            "H": 8760,
+            "Z1": 4680.328413750986,
+            "Z2": 2232.59112,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Database",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Nightly ETL",
+                "machine": "D8s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "count": 2,
+                "terms": 1,
+                "cost": 1116.74232
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1115.8488
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1,
+                  "Monitoring": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 14,
+                "ram": 16
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Database": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | reserved_1y": 2,
+              "D4s_v5 | reserved_1y": 1,
+              "E4s_v5 | on_demand": 1
+            },
+            "cost_by_plan": {
+              "on_demand": 2390.604,
+              "reserved_1y": 2232.59112,
+              "spot": 57.1332937509864
+            },
+            "budget": 2589.77876,
+            "flexibility_price": 0.6263542762112054
+          },
+          {
+            "project": "Web",
+            "P": 12,
+            "H": 8760,
+            "Z1": 4803.406413750986,
+            "Z2": 2033.30112,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Database",
+                "machine": "E4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Nightly ETL",
+                "machine": "D8s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "count": 1,
+                "terms": 1,
+                "cost": 558.37116
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_1y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1474.92996
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1,
+                  "Monitoring": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 14,
+                "ram": 16
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_1y",
+                "index": 1,
+                "programs": {
+                  "Database": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 1,
+              "D2s_v5 | reserved_1y": 1,
+              "D4s_v5 | on_demand": 1,
+              "E4s_v5 | reserved_1y": 1
+            },
+            "cost_by_plan": {
+              "on_demand": 2712.9719999999998,
+              "reserved_1y": 2033.30112,
+              "spot": 57.1332937509864
+            },
+            "budget": 2231.59112,
+            "flexibility_price": 0.6175824175824153
+          },
+          {
+            "project": "Web",
+            "P": 12,
+            "H": 8760,
+            "Z1": 5025.989253750986,
+            "Z2": 1674.21996,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Database",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Nightly ETL",
+                "machine": "D8s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "count": 1,
+                "terms": 1,
+                "cost": 558.37116
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1115.8488
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1,
+                  "Monitoring": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 14,
+                "ram": 16
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Database": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 1,
+              "D2s_v5 | reserved_1y": 1,
+              "D4s_v5 | reserved_1y": 1,
+              "E4s_v5 | on_demand": 1
+            },
+            "cost_by_plan": {
+              "on_demand": 3294.636,
+              "reserved_1y": 1674.21996,
+              "spot": 57.1332937509864
+            },
+            "budget": 2032.30112,
+            "flexibility_price": 0.6198677758532358
+          },
+          {
+            "project": "Web",
+            "P": 12,
+            "H": 8760,
+            "Z1": 5149.067253750985,
+            "Z2": 1474.92996,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Database",
+                "machine": "E4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Nightly ETL",
+                "machine": "D8s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_1y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1474.92996
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1,
+                  "Monitoring": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 14,
+                "ram": 16
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "reserved_1y",
+                "index": 1,
+                "programs": {
+                  "Database": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 2,
+              "D4s_v5 | on_demand": 1,
+              "E4s_v5 | reserved_1y": 1
+            },
+            "cost_by_plan": {
+              "on_demand": 3617.004,
+              "reserved_1y": 1474.92996,
+              "spot": 57.1332937509864
+            },
+            "budget": 1673.21996,
+            "flexibility_price": 0.6175824175824153
+          },
+          {
+            "project": "Web",
+            "P": 12,
+            "H": 8760,
+            "Z1": 5371.650093750985,
+            "Z2": 1115.8488,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Database",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Nightly ETL",
+                "machine": "D8s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "count": 1,
+                "terms": 1,
+                "cost": 1115.8488
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "reserved_1y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1,
+                  "Monitoring": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 14,
+                "ram": 16
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Database": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 2,
+              "D4s_v5 | reserved_1y": 1,
+              "E4s_v5 | on_demand": 1
+            },
+            "cost_by_plan": {
+              "on_demand": 4198.668,
+              "reserved_1y": 1115.8488,
+              "spot": 57.1332937509864
+            },
+            "budget": 1473.92996,
+            "flexibility_price": 0.6198677758532363
+          },
+          {
+            "project": "Web",
+            "P": 12,
+            "H": 8760,
+            "Z1": 5719.080453750986,
+            "Z2": 558.37116,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "copies": 1
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Database",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Nightly ETL",
+                "machine": "D8s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "count": 1,
+                "terms": 1,
+                "cost": 558.37116
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "reserved_1y",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1,
+                  "Monitoring": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 14,
+                "ram": 16
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Database": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 1,
+              "D2s_v5 | reserved_1y": 1,
+              "D4s_v5 | on_demand": 1,
+              "E4s_v5 | on_demand": 1
+            },
+            "cost_by_plan": {
+              "on_demand": 5103.575999999999,
+              "reserved_1y": 558.37116,
+              "spot": 57.1332937509864
+            },
+            "budget": 1114.8488,
+            "flexibility_price": 0.6232184666635245
+          },
+          {
+            "project": "Web",
+            "P": 12,
+            "H": 8760,
+            "Z1": 6064.741293750986,
+            "Z2": 0.0,
+            "assignment": [
+              {
+                "program": "Web API",
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "copies": 2
+              },
+              {
+                "program": "Web API",
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Database",
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Redis cache",
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Monitoring",
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "copies": 1
+              },
+              {
+                "program": "Nightly ETL",
+                "machine": "D8s_v5",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [],
+            "service_machines": [
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D2s_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "Web API": 1
+                },
+                "cpu_used": 2,
+                "cpu": 2,
+                "ram_used": 4,
+                "ram": 8
+              },
+              {
+                "machine": "D4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Web API": 1,
+                  "Redis cache": 1,
+                  "Monitoring": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 14,
+                "ram": 16
+              },
+              {
+                "machine": "E4s_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "Database": 1
+                },
+                "cpu_used": 4,
+                "cpu": 4,
+                "ram_used": 32,
+                "ram": 32
+              }
+            ],
+            "service_machine_count": {
+              "D2s_v5 | on_demand": 2,
+              "D4s_v5 | on_demand": 1,
+              "E4s_v5 | on_demand": 1
+            },
+            "cost_by_plan": {
+              "on_demand": 6007.608,
+              "spot": 57.1332937509864
+            },
+            "budget": 557.37116,
+            "flexibility_price": 0.6190521014731499
+          }
+        ],
+        "complete": true
+      }
+    },
+    {
+      "project": "AI",
+      "optimum": {
+        "project": "AI",
+        "P": 24,
+        "H": 17520,
+        "Z1": 167309.1819590721,
+        "Z2": 167213.96352000002,
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "copies": 4
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "reservations": [
+          {
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "count": 4,
+            "terms": 1,
+            "cost": 167213.96352000002
+          }
+        ],
+        "service_machines": [
+          {
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "index": 1,
+            "programs": {
+              "LLM 8B serving": 1
+            },
+            "cpu_used": 8,
+            "cpu": 24,
+            "ram_used": 32,
+            "ram": 220
+          },
+          {
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "index": 2,
+            "programs": {
+              "LLM 8B serving": 1
+            },
+            "cpu_used": 8,
+            "cpu": 24,
+            "ram_used": 32,
+            "ram": 220
+          },
+          {
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "index": 3,
+            "programs": {
+              "LLM 8B serving": 1
+            },
+            "cpu_used": 8,
+            "cpu": 24,
+            "ram_used": 32,
+            "ram": 220
+          },
+          {
+            "machine": "NC24ads_A100_v4",
+            "plan": "reserved_3y",
+            "index": 4,
+            "programs": {
+              "LLM 8B serving": 1
+            },
+            "cpu_used": 8,
+            "cpu": 24,
+            "ram_used": 32,
+            "ram": 220
+          }
+        ],
+        "service_machine_count": {
+          "NC24ads_A100_v4 | reserved_3y": 4
+        },
+        "cost_by_plan": {
+          "reserved_3y": 167213.96352000002,
+          "spot": 95.2184390720794
+        },
+        "status": "optimal"
+      },
+      "baselines": {
+        "naive": {
+          "Z1": 262170.9866666667,
+          "Z2": 0.0,
+          "description": "Each copy on its own machine, on demand"
+        },
+        "all_on_demand": {
+          "Z1": 262170.9866666667,
+          "Z2": 0,
+          "description": "Shared machines, on demand only"
+        },
+        "per_program": {
+          "Z1": 167309.1819590721,
+          "Z2": 167213.96352000002,
+          "description": "Best plan for each program, no sharing between programs"
+        }
+      },
+      "curve": {
+        "project": "AI",
+        "P": 24,
+        "points": [
+          {
+            "project": "AI",
+            "P": 24,
+            "H": 17520,
+            "Z1": 167309.1819590721,
+            "Z2": 167213.96352000002,
+            "assignment": [
+              {
+                "program": "LLM 8B serving",
+                "machine": "NC24ads_A100_v4",
+                "plan": "reserved_3y",
+                "copies": 4
+              },
+              {
+                "program": "Fine-tuning",
+                "machine": "NC24ads_A100_v4",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [
+              {
+                "machine": "NC24ads_A100_v4",
+                "plan": "reserved_3y",
+                "count": 4,
+                "terms": 1,
+                "cost": 167213.96352000002
+              }
+            ],
+            "service_machines": [
+              {
+                "machine": "NC24ads_A100_v4",
+                "plan": "reserved_3y",
+                "index": 1,
+                "programs": {
+                  "LLM 8B serving": 1
+                },
+                "cpu_used": 8,
+                "cpu": 24,
+                "ram_used": 32,
+                "ram": 220
+              },
+              {
+                "machine": "NC24ads_A100_v4",
+                "plan": "reserved_3y",
+                "index": 2,
+                "programs": {
+                  "LLM 8B serving": 1
+                },
+                "cpu_used": 8,
+                "cpu": 24,
+                "ram_used": 32,
+                "ram": 220
+              },
+              {
+                "machine": "NC24ads_A100_v4",
+                "plan": "reserved_3y",
+                "index": 3,
+                "programs": {
+                  "LLM 8B serving": 1
+                },
+                "cpu_used": 8,
+                "cpu": 24,
+                "ram_used": 32,
+                "ram": 220
+              },
+              {
+                "machine": "NC24ads_A100_v4",
+                "plan": "reserved_3y",
+                "index": 4,
+                "programs": {
+                  "LLM 8B serving": 1
+                },
+                "cpu_used": 8,
+                "cpu": 24,
+                "ram_used": 32,
+                "ram": 220
+              }
+            ],
+            "service_machine_count": {
+              "NC24ads_A100_v4 | reserved_3y": 4
+            },
+            "cost_by_plan": {
+              "reserved_3y": 167213.96352000002,
+              "spot": 95.2184390720794
+            },
+            "budget": null,
+            "flexibility_price": null
+          },
+          {
+            "project": "AI",
+            "P": 24,
+            "H": 17520,
+            "Z1": 261808.9784390721,
+            "Z2": 0.0,
+            "assignment": [
+              {
+                "program": "LLM 8B serving",
+                "machine": "NV36ads_A10_v5",
+                "plan": "on_demand",
+                "copies": 4
+              },
+              {
+                "program": "Fine-tuning",
+                "machine": "NC24ads_A100_v4",
+                "plan": "spot",
+                "copies": 1
+              }
+            ],
+            "reservations": [],
+            "service_machines": [
+              {
+                "machine": "NV36ads_A10_v5",
+                "plan": "on_demand",
+                "index": 1,
+                "programs": {
+                  "LLM 8B serving": 1
+                },
+                "cpu_used": 8,
+                "cpu": 36,
+                "ram_used": 32,
+                "ram": 440
+              },
+              {
+                "machine": "NV36ads_A10_v5",
+                "plan": "on_demand",
+                "index": 2,
+                "programs": {
+                  "LLM 8B serving": 1
+                },
+                "cpu_used": 8,
+                "cpu": 36,
+                "ram_used": 32,
+                "ram": 440
+              },
+              {
+                "machine": "NV36ads_A10_v5",
+                "plan": "on_demand",
+                "index": 3,
+                "programs": {
+                  "LLM 8B serving": 1
+                },
+                "cpu_used": 8,
+                "cpu": 36,
+                "ram_used": 32,
+                "ram": 440
+              },
+              {
+                "machine": "NV36ads_A10_v5",
+                "plan": "on_demand",
+                "index": 4,
+                "programs": {
+                  "LLM 8B serving": 1
+                },
+                "cpu_used": 8,
+                "cpu": 36,
+                "ram_used": 32,
+                "ram": 440
+              }
+            ],
+            "service_machine_count": {
+              "NV36ads_A10_v5 | on_demand": 4
+            },
+            "cost_by_plan": {
+              "on_demand": 261713.76,
+              "spot": 95.2184390720794
+            },
+            "budget": 167212.96352000002,
+            "flexibility_price": 0.5651429730549813
+          }
+        ],
+        "complete": true
+      }
+    }
+  ]
+}

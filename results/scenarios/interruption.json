@@ -1,0 +1,2229 @@
+{
+  "analysis": "interruption",
+  "run_at": "2026-11-16T16:35:08",
+  "catalog": {
+    "provider": "Azure",
+    "region": "westeurope",
+    "currency": "EUR",
+    "query_date": "2026-11-09",
+    "source": "https://prices.azure.com/api/retail/prices (Linux, retail prices); specs and assumptions: data/catalogs/specs/azure_westeurope_specs.json",
+    "speed_reference": {
+      "cpu": "D4s_v5",
+      "gpu": "NVIDIA A10"
+    },
+    "illustrative_prices": false,
+    "path": "data/catalogs/azure_westeurope.json"
+  },
+  "results": {
+    "data_pipeline": [
+      {
+        "Z1": 10802.622063263183,
+        "Z2": 6737.272199999999,
+        "annualised": 3600.8740210877277,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1098.9948632631824
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.001,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 10803.03504674004,
+        "Z2": 6737.272199999999,
+        "annualised": 3601.01168224668,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1099.4078467400411
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.0025,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 10803.72519595801,
+        "Z2": 6737.272199999999,
+        "annualised": 3601.2417319860033,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1100.0979959580093
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.005,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 10805.112456270934,
+        "Z2": 6737.272199999999,
+        "annualised": 3601.7041520903113,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1101.4852562709332
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.01,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 10809.33093318666,
+        "Z2": 6737.272199999999,
+        "annualised": 3603.11031106222,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1105.703733186661
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.025,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 10816.557665621573,
+        "Z2": 6737.272199999999,
+        "annualised": 3605.5192218738575,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1112.930465621573
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.05,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 10824.042660027248,
+        "Z2": 6737.272199999999,
+        "annualised": 3608.0142200090827,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1120.4154600272475
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.075,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 10831.802586936852,
+        "Z2": 6737.272199999999,
+        "annualised": 3610.6008623122843,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1128.1753869368526
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.1,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 10848.222027937787,
+        "Z2": 6737.272199999999,
+        "annualised": 3616.0740093125955,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1144.5948279377878
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.15,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 10865.984824547011,
+        "Z2": 6737.272199999999,
+        "annualised": 3621.9949415156702,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1162.3576245470113
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.2,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 10906.411871550861,
+        "Z2": 6737.272199999999,
+        "annualised": 3635.470623850287,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1202.784671550861
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.3,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 10803.447203306603,
+        "Z2": 6737.272199999999,
+        "annualised": 3601.1490677688676,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1099.820003306604
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.001,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 10805.102034454318,
+        "Z2": 6737.272199999999,
+        "annualised": 3601.700678151439,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1101.4748344543173
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.0025,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 10807.873030151932,
+        "Z2": 6737.272199999999,
+        "annualised": 3602.6243433839772,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1104.2458301519316
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.005,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 10813.464065563048,
+        "Z2": 6737.272199999999,
+        "annualised": 3604.4880218543494,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1109.8368655630488
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.01,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 10830.63989959729,
+        "Z2": 6737.272199999999,
+        "annualised": 3610.2132998657635,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1127.0126995972898
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.025,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 10860.681781556434,
+        "Z2": 6737.272199999999,
+        "annualised": 3620.227260518811,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1157.0545815564333
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.05,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 10892.63621838667,
+        "Z2": 6737.272199999999,
+        "annualised": 3630.878739462223,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1189.0090183866696
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.075,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 10926.687104535027,
+        "Z2": 6737.272199999999,
+        "annualised": 3642.229034845009,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1223.059904535027
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.1,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 11001.936647667046,
+        "Z2": 6737.272199999999,
+        "annualised": 3667.312215889015,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1298.3094476670449
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.15,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 11088.453237678652,
+        "Z2": 6737.272199999999,
+        "annualised": 3696.1510792262175,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1384.8260376786516
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.2,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 11306.719502556232,
+        "Z2": 6737.272199999999,
+        "annualised": 3768.9065008520774,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1603.0923025562315
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.3,
+        "checkpoints": "none"
+      }
+    ],
+    "ml_team": [
+      {
+        "Z1": 42717.07993324937,
+        "Z2": 41874.41184,
+        "annualised": 42717.07993324937,
+        "cost_by_plan": {
+          "reserved_1y": 41874.41184,
+          "spot": 842.6680932493666
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.001,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 42718.13491385004,
+        "Z2": 41874.41184,
+        "annualised": 42718.13491385004,
+        "cost_by_plan": {
+          "reserved_1y": 41874.41184,
+          "spot": 843.7230738500335
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.0025,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 42719.90083145547,
+        "Z2": 41874.41184,
+        "annualised": 42719.90083145547,
+        "cost_by_plan": {
+          "reserved_1y": 41874.41184,
+          "spot": 845.4889914554677
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.005,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 42723.46151097801,
+        "Z2": 41874.41184,
+        "annualised": 42723.46151097801,
+        "cost_by_plan": {
+          "reserved_1y": 41874.41184,
+          "spot": 849.0496709780091
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.01,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 42734.38009515515,
+        "Z2": 41874.41184,
+        "annualised": 42734.38009515515,
+        "cost_by_plan": {
+          "reserved_1y": 41874.41184,
+          "spot": 859.9682551551489
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.025,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 42753.4069201881,
+        "Z2": 41874.41184,
+        "annualised": 42753.4069201881,
+        "cost_by_plan": {
+          "reserved_1y": 41874.41184,
+          "spot": 878.9950801880963
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.05,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 42773.549747702506,
+        "Z2": 41874.41184,
+        "annualised": 42773.549747702506,
+        "cost_by_plan": {
+          "reserved_1y": 41874.41184,
+          "spot": 899.1379077025076
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.075,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 42794.91030924222,
+        "Z2": 41874.41184,
+        "annualised": 42794.91030924222,
+        "cost_by_plan": {
+          "reserved_1y": 41874.41184,
+          "spot": 920.498469242223
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.1,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 42841.75687131306,
+        "Z2": 41874.41184,
+        "annualised": 42841.75687131306,
+        "cost_by_plan": {
+          "reserved_1y": 41874.41184,
+          "spot": 967.3450313130633
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.15,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 42895.05276356509,
+        "Z2": 41874.41184,
+        "annualised": 42895.05276356509,
+        "cost_by_plan": {
+          "reserved_1y": 41874.41184,
+          "spot": 1020.6409235650892
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.2,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 43027.16679530038,
+        "Z2": 41874.41184,
+        "annualised": 43027.16679530038,
+        "cost_by_plan": {
+          "reserved_1y": 41874.41184,
+          "spot": 1152.7549553003769
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.3,
+        "checkpoints": "as_given"
+      },
+      {
+        "Z1": 42725.13987366201,
+        "Z2": 41874.41184,
+        "annualised": 42725.13987366201,
+        "cost_by_plan": {
+          "reserved_1y": 41874.41184,
+          "spot": 850.7280336620119
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.001,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 42738.733217840534,
+        "Z2": 41874.41184,
+        "annualised": 42738.733217840534,
+        "cost_by_plan": {
+          "reserved_1y": 41874.41184,
+          "spot": 864.3213778405334
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.0025,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 42762.65847281368,
+        "Z2": 41874.41184,
+        "annualised": 42762.65847281368,
+        "cost_by_plan": {
+          "reserved_1y": 41874.41184,
+          "spot": 888.2466328136766
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.005,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 42815.7588448229,
+        "Z2": 41874.41184,
+        "annualised": 42815.7588448229,
+        "cost_by_plan": {
+          "reserved_1y": 41874.41184,
+          "spot": 941.3470048228974
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.01,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 43029.25266300004,
+        "Z2": 41874.41184,
+        "annualised": 43029.25266300004,
+        "cost_by_plan": {
+          "reserved_1y": 41874.41184,
+          "spot": 1154.84082300004
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.025,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 44370.64970719742,
+        "Z2": 41874.41184,
+        "annualised": 44370.64970719742,
+        "cost_by_plan": {
+          "on_demand": 2057.52,
+          "reserved_1y": 41874.41184,
+          "spot": 438.71786719742204
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.05,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 44378.633375917976,
+        "Z2": 41874.41184,
+        "annualised": 44378.633375917976,
+        "cost_by_plan": {
+          "on_demand": 2057.52,
+          "reserved_1y": 41874.41184,
+          "spot": 446.70153591797754
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.075,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 44387.03704718455,
+        "Z2": 41874.41184,
+        "annualised": 44387.03704718456,
+        "cost_by_plan": {
+          "on_demand": 2057.52,
+          "reserved_1y": 41874.41184,
+          "spot": 455.1052071845523
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.1,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 44405.249991051816,
+        "Z2": 41874.41184,
+        "annualised": 44405.249991051816,
+        "cost_by_plan": {
+          "on_demand": 2057.52,
+          "reserved_1y": 41874.41184,
+          "spot": 473.31815105181556
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.15,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 44425.62497902245,
+        "Z2": 41874.41184,
+        "annualised": 44425.62497902245,
+        "cost_by_plan": {
+          "on_demand": 2057.52,
+          "reserved_1y": 41874.41184,
+          "spot": 493.6931390224482
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.2,
+        "checkpoints": "none"
+      },
+      {
+        "Z1": 44474.685311889945,
+        "Z2": 41874.41184,
+        "annualised": 44474.685311889945,
+        "cost_by_plan": {
+          "on_demand": 2057.52,
+          "reserved_1y": 41874.41184,
+          "spot": 542.7534718899453
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ],
+        "probability": 0.3,
+        "checkpoints": "none"
+      }
+    ]
+  }
+}

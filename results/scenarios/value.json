@@ -1,0 +1,258 @@
+{
+  "analysis": "value",
+  "run_at": "2026-11-16T16:34:53",
+  "catalog": {
+    "provider": "Azure",
+    "region": "westeurope",
+    "currency": "EUR",
+    "query_date": "2026-11-09",
+    "source": "https://prices.azure.com/api/retail/prices (Linux, retail prices); specs and assumptions: data/catalogs/specs/azure_westeurope_specs.json",
+    "speed_reference": {
+      "cpu": "D4s_v5",
+      "gpu": "NVIDIA A10"
+    },
+    "illustrative_prices": false,
+    "path": "data/catalogs/azure_westeurope.json"
+  },
+  "results": {
+    "startup_web": {
+      "P": 24,
+      "optimum": {
+        "Z1": 14831.391246986035,
+        "Z2": 13168.46124,
+        "annualised": 7415.695623493018,
+        "cost_by_plan": {
+          "on_demand": 1634.6879999999999,
+          "reserved_3y": 13168.46124,
+          "spot": 28.242006986034326
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 3
+          },
+          {
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Web API",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Web API",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Web API peak",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 3
+          },
+          {
+            "program": "Background workers",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Background workers",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "PostgreSQL",
+            "machine": "E4s_v5",
+            "plan": "reserved_3y",
+            "copies": 2
+          },
+          {
+            "program": "Redis cache",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Monitoring",
+            "machine": "D8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Nightly backup ETL",
+            "machine": "D4s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ]
+      },
+      "baselines": {
+        "naive": {
+          "Z1": 24004.296999999995,
+          "Z2": 0.0,
+          "description": "Each copy on its own machine, on demand"
+        },
+        "all_on_demand": {
+          "Z1": 24007.801,
+          "Z2": 0,
+          "description": "Shared machines, on demand only"
+        },
+        "per_program": {
+          "Z1": 14832.258486986033,
+          "Z2": 13169.32848,
+          "description": "Best plan for each program, no sharing between programs"
+        }
+      }
+    },
+    "ml_team": {
+      "P": 12,
+      "optimum": {
+        "Z1": 42734.38023369388,
+        "Z2": 41874.41184,
+        "annualised": 42734.38023369388,
+        "cost_by_plan": {
+          "reserved_1y": 41874.41184,
+          "spot": 859.9683936938814
+        },
+        "reservations": [
+          {
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "count": 2
+          }
+        ],
+        "assignment": [
+          {
+            "program": "LLM 8B serving",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 2
+          },
+          {
+            "program": "Vector database",
+            "machine": "NV36ads_A10_v5",
+            "plan": "reserved_1y",
+            "copies": 1
+          },
+          {
+            "program": "Fine-tuning",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          },
+          {
+            "program": "Batch inference",
+            "machine": "NC24ads_A100_v4",
+            "plan": "spot",
+            "copies": 1
+          }
+        ]
+      },
+      "baselines": {
+        "naive": {
+          "Z1": 71601.40800000001,
+          "Z2": 0.0,
+          "description": "Each copy on its own machine, on demand"
+        },
+        "all_on_demand": {
+          "Z1": 69210.804,
+          "Z2": 0,
+          "description": "Shared machines, on demand only"
+        },
+        "per_program": {
+          "Z1": 44209.310193693884,
+          "Z2": 43349.3418,
+          "description": "Best plan for each program, no sharing between programs"
+        }
+      }
+    },
+    "data_pipeline": {
+      "P": 36,
+      "optimum": {
+        "Z1": 10809.33098637677,
+        "Z2": 6737.272199999999,
+        "annualised": 3603.1103287922565,
+        "cost_by_plan": {
+          "on_demand": 2966.355,
+          "reserved_3y": 6737.272199999999,
+          "spot": 1105.7037863767696
+        },
+        "reservations": [
+          {
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          },
+          {
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "count": 1
+          }
+        ],
+        "assignment": [
+          {
+            "program": "Data warehouse",
+            "machine": "E8s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Dashboard",
+            "machine": "D2s_v5",
+            "plan": "reserved_3y",
+            "copies": 1
+          },
+          {
+            "program": "Hourly ingestion",
+            "machine": "D2s_v5",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Daily ETL",
+            "machine": "F16s_v2",
+            "plan": "on_demand",
+            "copies": 1
+          },
+          {
+            "program": "Monte Carlo",
+            "machine": "D8s_v5",
+            "plan": "spot",
+            "copies": 1
+          }
+        ]
+      },
+      "baselines": {
+        "naive": {
+          "Z1": 25967.835,
+          "Z2": 0.0,
+          "description": "Each copy on its own machine, on demand"
+        },
+        "all_on_demand": {
+          "Z1": 25967.835,
+          "Z2": 0,
+          "description": "Shared machines, on demand only"
+        },
+        "per_program": {
+          "Z1": 10809.330986376768,
+          "Z2": 6737.272199999999,
+          "description": "Best plan for each program, no sharing between programs"
+        }
+      }
+    }
+  }
+}

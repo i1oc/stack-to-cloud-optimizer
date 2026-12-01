@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "name": "Data pipeline and simulation lab",
+  "description": "Stable data infrastructure planned for 36 months: a data warehouse and a dashboard always on, an hourly ingestion, a daily ETL and 200 Monte Carlo simulations per month that tolerate interruptions and save a checkpoint every 30 minutes.",
+  "projects": [
+    {
+      "name": "Data pipeline",
+      "horizon_months": 36,
+      "programs": [
+        {"name": "Data warehouse",    "type": "service", "cpu": 8,  "ram_gb": 64},
+        {"name": "Dashboard",         "type": "service", "cpu": 2,  "ram_gb": 4},
+        {"name": "Hourly ingestion",  "type": "job",     "cpu": 2,  "ram_gb": 8,
+         "duration_h": 0.25, "runs": {"times": 730, "every_months": 1}, "deadline_h": 1, "interruptible": false},
+        {"name": "Daily ETL",         "type": "job",     "cpu": 16, "ram_gb": 32,
+         "duration_h": 3, "runs": {"times": 365, "every_months": 12}, "deadline_h": 6, "interruptible": false},
+        {"name": "Monte Carlo",       "type": "job",     "cpu": 8,  "ram_gb": 16,
+         "duration_h": 2, "runs": {"times": 200, "every_months": 1}, "deadline_h": 24,
+         "interruptible": true, "checkpoint_h": 0.5}
+      ],
+      "keep_apart": [],
+      "place_with": []
+    }
+  ]
+}

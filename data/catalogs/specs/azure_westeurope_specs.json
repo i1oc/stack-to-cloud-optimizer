@@ -1,0 +1,143 @@
+{
+  "format_version": 1,
+  "provider": "Azure",
+  "region": "westeurope",
+  "currency": "EUR",
+  "operating_system": "Linux",
+  "speed_reference": {
+    "cpu": "D4s_v5",
+    "gpu": "NVIDIA A10"
+  },
+  "notes": {
+    "specs": "vCPU, RAM, GPU and VRAM from the Azure VM size documentation (see data/ASSUMPTIONS.md).",
+    "speed": "CPU speed 1.0 for every machine: Dsv5/Esv5 (3.5 GHz all-core turbo) and Fsv2 (3.4 GHz) run at similar clocks. GPU speed relative to the A10 from FP16 tensor TFLOPS and memory bandwidth: T4 0.5, A100 3.0.",
+    "interruption": "Azure quotes spot eviction rates as the probability of eviction in the next hour, in bands 0-5%, 5-10%, 10-15%, 15-20%, 20+%. 95% of the instance types of West Europe are in the lowest band (DevZero, data of 2026-11-09). Every machine uses the middle of that band, p = 2.5% per hour, rho = -ln(1 - p). The sensitivity analysis covers the other bands.",
+    "wait": "Assumption: on-demand start-up 3 min, reserved 0, spot 15 min (1 h for the A100)."
+  },
+  "plans": {
+    "on_demand": {
+      "type": "on_demand"
+    },
+    "reserved_1y": {
+      "type": "reserved",
+      "months": 12
+    },
+    "reserved_3y": {
+      "type": "reserved",
+      "months": 36
+    },
+    "spot": {
+      "type": "interruptible"
+    }
+  },
+  "default_wait_h": {
+    "on_demand": 0.05,
+    "reserved_1y": 0.0,
+    "reserved_3y": 0.0,
+    "spot": 0.25
+  },
+  "machines": [
+    {
+      "id": "D2s_v5",
+      "family": "general_purpose",
+      "cpu": 2,
+      "ram_gb": 8,
+      "gpu": 0,
+      "vram_gb": 0,
+      "cpu_speed": 1.0,
+      "gpu_speed": null,
+      "interruption_rate_per_h": 0.025318
+    },
+    {
+      "id": "D4s_v5",
+      "family": "general_purpose",
+      "cpu": 4,
+      "ram_gb": 16,
+      "gpu": 0,
+      "vram_gb": 0,
+      "cpu_speed": 1.0,
+      "gpu_speed": null,
+      "interruption_rate_per_h": 0.025318
+    },
+    {
+      "id": "D8s_v5",
+      "family": "general_purpose",
+      "cpu": 8,
+      "ram_gb": 32,
+      "gpu": 0,
+      "vram_gb": 0,
+      "cpu_speed": 1.0,
+      "gpu_speed": null,
+      "interruption_rate_per_h": 0.025318
+    },
+    {
+      "id": "E4s_v5",
+      "family": "memory",
+      "cpu": 4,
+      "ram_gb": 32,
+      "gpu": 0,
+      "vram_gb": 0,
+      "cpu_speed": 1.0,
+      "gpu_speed": null,
+      "interruption_rate_per_h": 0.025318
+    },
+    {
+      "id": "E8s_v5",
+      "family": "memory",
+      "cpu": 8,
+      "ram_gb": 64,
+      "gpu": 0,
+      "vram_gb": 0,
+      "cpu_speed": 1.0,
+      "gpu_speed": null,
+      "interruption_rate_per_h": 0.025318
+    },
+    {
+      "id": "F16s_v2",
+      "family": "compute",
+      "cpu": 16,
+      "ram_gb": 32,
+      "gpu": 0,
+      "vram_gb": 0,
+      "cpu_speed": 1.0,
+      "gpu_speed": null,
+      "interruption_rate_per_h": 0.025318
+    },
+    {
+      "id": "NC4as_T4_v3",
+      "family": "gpu",
+      "cpu": 4,
+      "ram_gb": 28,
+      "gpu": 1,
+      "vram_gb": 16,
+      "cpu_speed": 1.0,
+      "gpu_speed": 0.5,
+      "interruption_rate_per_h": 0.025318
+    },
+    {
+      "id": "NV36ads_A10_v5",
+      "family": "gpu",
+      "cpu": 36,
+      "ram_gb": 440,
+      "gpu": 1,
+      "vram_gb": 24,
+      "cpu_speed": 1.0,
+      "gpu_speed": 1.0,
+      "interruption_rate_per_h": 0.025318
+    },
+    {
+      "id": "NC24ads_A100_v4",
+      "family": "gpu",
+      "cpu": 24,
+      "ram_gb": 220,
+      "gpu": 1,
+      "vram_gb": 80,
+      "cpu_speed": 1.0,
+      "gpu_speed": 3.0,
+      "interruption_rate_per_h": 0.025318,
+      "wait_h": {
+        "spot": 1.0
+      }
+    }
+  ]
+}

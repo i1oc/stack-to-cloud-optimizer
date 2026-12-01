@@ -1,0 +1,514 @@
+{
+  "analysis": "curve",
+  "run_at": "2026-11-16T16:34:54",
+  "catalog": {
+    "provider": "Azure",
+    "region": "westeurope",
+    "currency": "EUR",
+    "query_date": "2026-11-09",
+    "source": "https://prices.azure.com/api/retail/prices (Linux, retail prices); specs and assumptions: data/catalogs/specs/azure_westeurope_specs.json",
+    "speed_reference": {
+      "cpu": "D4s_v5",
+      "gpu": "NVIDIA A10"
+    },
+    "illustrative_prices": false,
+    "path": "data/catalogs/azure_westeurope.json"
+  },
+  "results": {
+    "startup_web": {
+      "P": 24,
+      "complete": true,
+      "points": [
+        {
+          "Z1": 14831.391246986035,
+          "Z2": 13168.46124,
+          "flexibility_price": null,
+          "reservations": [
+            {
+              "machine": "D2s_v5",
+              "plan": "reserved_3y",
+              "count": 3
+            },
+            {
+              "machine": "D8s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "E4s_v5",
+              "plan": "reserved_3y",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "Z1": 15567.599166986036,
+          "Z2": 12096.605160000001,
+          "flexibility_price": 0.6868533320256961,
+          "reservations": [
+            {
+              "machine": "D2s_v5",
+              "plan": "reserved_3y",
+              "count": 2
+            },
+            {
+              "machine": "D8s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "E4s_v5",
+              "plan": "reserved_3y",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "Z1": 16303.807086986035,
+          "Z2": 11024.749080000001,
+          "flexibility_price": 0.6868533320256943,
+          "reservations": [
+            {
+              "machine": "D2s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "D8s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "E4s_v5",
+              "plan": "reserved_3y",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "Z1": 16779.431286986033,
+          "Z2": 10335.293280000002,
+          "flexibility_price": 0.6898545200431973,
+          "reservations": [
+            {
+              "machine": "D2s_v5",
+              "plan": "reserved_3y",
+              "count": 3
+            },
+            {
+              "machine": "D8s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "E4s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "Z1": 17040.015006986036,
+          "Z2": 9952.893,
+          "flexibility_price": 0.6814422834627664,
+          "reservations": [
+            {
+              "machine": "D8s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "E4s_v5",
+              "plan": "reserved_3y",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "Z1": 17515.639206986034,
+          "Z2": 9263.4372,
+          "flexibility_price": 0.6898545200431973,
+          "reservations": [
+            {
+              "machine": "D4s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "D8s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "E4s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "Z1": 17777.090166986036,
+          "Z2": 8881.90416,
+          "flexibility_price": 0.6852642696422878,
+          "reservations": [
+            {
+              "machine": "D2s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "D4s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "E4s_v5",
+              "plan": "reserved_3y",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "Z1": 18251.847126986035,
+          "Z2": 8191.581120000001,
+          "flexibility_price": 0.6877315872290736,
+          "reservations": [
+            {
+              "machine": "D2s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "D8s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "E4s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "Z1": 18513.298086986033,
+          "Z2": 7810.0480800000005,
+          "flexibility_price": 0.6852642696422783,
+          "reservations": [
+            {
+              "machine": "D4s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "E4s_v5",
+              "plan": "reserved_3y",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "Z1": 18727.471326986033,
+          "Z2": 7502.125320000001,
+          "flexibility_price": 0.6955420898409732,
+          "reservations": [
+            {
+              "machine": "D2s_v5",
+              "plan": "reserved_3y",
+              "count": 3
+            },
+            {
+              "machine": "D8s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "Z1": 18988.055046986035,
+          "Z2": 7119.725040000001,
+          "flexibility_price": 0.6814422834627696,
+          "reservations": [
+            {
+              "machine": "D8s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "E4s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "Z1": 19251.258006986034,
+          "Z2": 6738.192000000001,
+          "flexibility_price": 0.6898562703769994,
+          "reservations": [
+            {
+              "machine": "D2s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "E4s_v5",
+              "plan": "reserved_3y",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "Z1": 19463.679246986034,
+          "Z2": 6430.2692400000005,
+          "flexibility_price": 0.6898523512844565,
+          "reservations": [
+            {
+              "machine": "D4s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "D8s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "Z1": 19725.130224472694,
+          "Z2": 6048.736171303488,
+          "flexibility_price": 0.6852642639336439,
+          "reservations": [
+            {
+              "machine": "D2s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "D4s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "E4s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "Z1": 19987.46594223008,
+          "Z2": 5666.335890968638,
+          "flexibility_price": 0.6860238636009105,
+          "reservations": [
+            {
+              "machine": "E4s_v5",
+              "plan": "reserved_3y",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "Z1": 20199.887166986035,
+          "Z2": 5358.41316,
+          "flexibility_price": 0.6898523668185795,
+          "reservations": [
+            {
+              "machine": "D2s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "D8s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "Z1": 20461.338126986033,
+          "Z2": 4976.88012,
+          "flexibility_price": 0.6852642696422783,
+          "reservations": [
+            {
+              "machine": "D4s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "E4s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "Z1": 20936.095086986035,
+          "Z2": 4286.5570800000005,
+          "flexibility_price": 0.6877315872290789,
+          "reservations": [
+            {
+              "machine": "D8s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "Z1": 21199.29796405248,
+          "Z2": 3905.024009155151,
+          "flexibility_price": 0.6898559972366726,
+          "reservations": [
+            {
+              "machine": "D2s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "E4s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "Z1": 21673.170246986036,
+          "Z2": 3215.56824,
+          "flexibility_price": 0.6873135364640328,
+          "reservations": [
+            {
+              "machine": "D2s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "D4s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "Z1": 21935.505966986035,
+          "Z2": 2833.16796,
+          "flexibility_price": 0.6860238700662019,
+          "reservations": [
+            {
+              "machine": "E4s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "Z1": 22409.378187149632,
+          "Z2": 2143.7121273881476,
+          "flexibility_price": 0.6873133821617493,
+          "reservations": [
+            {
+              "machine": "D4s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "Z1": 23147.338086986034,
+          "Z2": 1071.85608,
+          "flexibility_price": 0.6884878819638426,
+          "reservations": [
+            {
+              "machine": "D2s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "Z1": 23883.546006986035,
+          "Z2": 0.0,
+          "flexibility_price": 0.6868533320256958,
+          "reservations": []
+        }
+      ]
+    },
+    "ml_team": {
+      "P": 12,
+      "complete": true,
+      "points": [
+        {
+          "Z1": 42734.38023369388,
+          "Z2": 41874.41184,
+          "flexibility_price": null,
+          "reservations": [
+            {
+              "machine": "NV36ads_A10_v5",
+              "plan": "reserved_1y",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "Z1": 66288.40839369388,
+          "Z2": 0.0,
+          "flexibility_price": 0.5624921551136944,
+          "reservations": []
+        }
+      ]
+    },
+    "data_pipeline": {
+      "P": 36,
+      "complete": true,
+      "points": [
+        {
+          "Z1": 10809.33098637677,
+          "Z2": 6737.272199999999,
+          "flexibility_price": null,
+          "reservations": [
+            {
+              "machine": "D2s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            },
+            {
+              "machine": "E8s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "Z1": 12449.57090637677,
+          "Z2": 5665.41612,
+          "flexibility_price": 1.5302799980385433,
+          "reservations": [
+            {
+              "machine": "E8s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "Z1": 19487.538866376766,
+          "Z2": 1071.85608,
+          "flexibility_price": 1.5321380146802208,
+          "reservations": [
+            {
+              "machine": "D2s_v5",
+              "plan": "reserved_3y",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "Z1": 21127.778786376766,
+          "Z2": 0.0,
+          "flexibility_price": 1.5302799980385426,
+          "reservations": []
+        }
+      ]
+    }
+  }
+}

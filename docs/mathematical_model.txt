@@ -1,0 +1,789 @@
+======================================================================
+ CHOOSING CLOUD PAYMENT PLANS FOR A STACK OF PROGRAMS
+ Formulation of the optimization model (MILP)
+ Pablo Hernández, Hugo Lara, Álvaro Cañas
+======================================================================
+
+Plain-text notation:
+  x[j,i,k]        variable or parameter with indices j, i, k
+  sum_{i,k} (...) sum over i and k
+  >= , <=         greater than or equal to, less than or equal to
+  ceil(a)         round up
+  exp(a)          e raised to a
+
+
+----------------------------------------------------------------------
+1. WHAT PROBLEM IT SOLVES
+----------------------------------------------------------------------
+
+A user has a stack of programs (an API, a database, batch processes,
+an AI model...) and wants to move it to the cloud. For each program,
+the model decides on which machine type and with which payment plan
+it runs, which services share each machine, and how many machines to
+reserve, so as to minimize the cost over the horizon of the stack
+(P months) while meeting the requirements of every program.
+
+There are two conflicting objectives. Reservations are the cheapest
+option if they are used, but they are committed money: if the project
+is cancelled or demand drops, they still have to be paid. On demand is
+more expensive but can be switched off at any time. For this reason
+the model does not give a single solution, but the curve of optimal
+solutions between:
+  - Z1: total cost of the stack over the horizon (minimize);
+  - Z2: money committed in reservations (minimize, it is the risk).
+The decision maker chooses the point of the curve according to how
+much risk they accept.
+
+The model is independent of the provider: it works with PLAN TYPES,
+which are practically the same in AWS, Azure and Google Cloud. Prices
+are parameters: to study another provider it is enough to change the
+data and solve again.
+
+Plan types:
+  - On demand:        pay per hour used, no commitment.
+                      (AWS On-Demand, Azure Pay-as-you-go, GCP On-demand)
+  - 1-year reservation: discount in exchange for committing to pay 12
+                      months of a machine size in a region, whether it
+                      is used or not.
+                      (AWS/Azure Reserved Instances, GCP Committed Use)
+  - 3-year reservation: the same, with a 36-month commitment and a
+                      larger discount.
+  - Interruptible:    very cheap spare capacity, but the provider can
+                      take the machine away at short notice.
+                      (AWS Spot, Azure Spot, GCP Spot VMs)
+
+Reservations are taken with no upfront payment (monthly payment);
+another payment option only changes the value of C[i,k]. In GCP the
+commitment is per resource (vCPU and memory), not per machine size;
+it is approximated by machine size.
+
+Out of the model: savings plans and serverless (Lambda, Cloud Run,
+Functions), which follow a different pricing logic.
+
+Two types of program:
+  - SERVICE (S = 1): on during the whole horizon (API, database,
+    serving a model). Several services can share a machine.
+  - JOB (S = 0): runs a number of times with a given duration (ETL,
+    training, simulation). Each copy takes a whole machine while it
+    runs.
+
+Class archetypes it combines, with their adaptations:
+  - ASSIGNMENT: each copy of each program goes to a machine and plan.
+  - PACKING (multidimensional bin packing: CPU, RAM, GPU): which
+    services go on each machine, with anti-affinity.
+  - FIXED COST: reservations are paid for full terms, whether they are
+    used or not.
+  - MULTI-OBJECTIVE: cost against commitment; Pareto frontier obtained
+    with a commitment budget that is varied.
+  - Logical decisions: non-divisible programs, incompatible services
+    that cannot share a machine, services that must go together, plans
+    forbidden by the tolerance to interruptions and the deadline.
+
+
+----------------------------------------------------------------------
+2. HOW IT IS USED: INPUT AND OUTPUT
+----------------------------------------------------------------------
+
+Step 1. The user describes the stack: the horizon P in months and one
+        row per program with what it consumes (section 4.3).
+
+Step 2. The provider catalog is loaded: machines, plans and prices
+        (section 4.2). It is filled in once per provider and region.
+
+Step 3. The model is solved.
+
+Example of input (the user's stack), with horizon P = 12 months
+(H = 8760 h). With another P, the number of runs is adjusted to the
+horizon (e.g. with P = 6, the nightly ETL would run 182 times):
+
+  Program        vCPU RAM   GPU VRAM  Durat. Runs  Dline Interr. 24/7 Copies Divis. Separate
+  Web API        2    4GB   0   -     -      1     -     No      Yes  3      Yes    Yes
+  Database       4    32GB  0   -     -      1     -     No      Yes  1      -      -
+  Redis cache    1    8GB   0   -     -      1     -     No      Yes  1      -      -
+  Monitoring     1    2GB   0   -     -      1     -     No      Yes  1      -      -
+  Nightly ETL    8    16GB  0   -     2h     365   6h    Yes     No   1      -      -
+  LLM 8B serving 8    32GB  1   24GB  -      1     -     No      Yes  4      No     Yes
+  Fine-tuning    16   64GB  1   80GB  40h    4     72h   Yes     No   1      -      -
+
+  (Interruptible jobs also give their checkpoint interval c[j] (if
+  they do not save their progress, c[j] = infinity), and jobs state
+  whether their copies run at the same time at a fixed moment, sim[j].)
+
+  Services that must not share a machine (list of pairs E):
+    Database  <->  Web API         (the database must not be on the
+                                    same machine as the service exposed
+                                    to the internet)
+    Database  <->  LLM serving     (keep the load of the LLM from
+                                    degrading the database: noisy
+                                    neighbour)
+
+  Services that must go next to another one (list of pairs G):
+    Redis cache  ->  Web API       (the cache goes on a machine that
+                                    has a copy of the API, so it is
+                                    read without going through the
+                                    network)
+
+Output of the model:
+  1. Assignment per program: how many copies go to each machine type
+     and plan.
+  2. Map of service machines: how many machines of each type and plan
+     are opened and which copies go on EACH one (y[j,i,k,b]).
+  3. Shopping list: how many machines to reserve of each type and term
+     (n[i,k]), which is the decision with a financial commitment.
+  4. Cost over the horizon (and its annualised equivalent,
+     cost * 12 / P) broken down by plan, compared with three simple
+     references: each copy on its own machine on demand, shared
+     machines on demand only, and the best plan for each program
+     without sharing between programs.
+  5. Use: CPU and RAM taken in each service machine.
+  6. Cost-commitment frontier: for each level of money committed in
+     reservations, the minimum total cost and what is reserved. Points
+     1 to 5 are given for the solution without a cap and for the
+     points of the frontier the decision maker wants to study.
+
+
+----------------------------------------------------------------------
+3. SETS
+----------------------------------------------------------------------
+
+  j in J     programs of the user
+     J^S     continuous services (S[j] = 1)
+     J^T     jobs (S[j] = 0)
+  i in I     machine types
+  k in K     plan types = {on demand, 1-year reservation,
+                           3-year reservation, interruptible}
+     K^R     reserved plans = {1-year reservation, 3-year reservation}
+     K^S     interruptible plans = {interruptible}
+     K^F     reliable plans = K without K^S
+             = {on demand, 1-year reservation, 3-year reservation}
+  b in B[i,k] = {1, ..., Bmax[i,k]}
+             candidate machines of type i with plan k (k in K^F) to
+             host services. They are identical; the index only tells
+             what goes on each one.
+  (j,j') in E   pairs of different services (j, j' in J^S, j != j')
+             that cannot be on the same machine. Defined by the user,
+             for any reason: security (keeping what is exposed to the
+             internet apart from the data), fault isolation, noisy
+             neighbours, licences, regulation...
+  (j,j') in G   ORDERED pairs of different services: every machine
+             that hosts a copy of j must also host at least one copy
+             of j' ("j goes with j'"). For "always together" in both
+             directions, both (j,j') and (j',j) are included.
+     J^V     services that appear in some pair of E or G (the ones
+             that need the presence variable v)
+
+
+----------------------------------------------------------------------
+4. PARAMETERS
+----------------------------------------------------------------------
+
+4.1 General
+
+  P          months of the planning horizon of the stack          [months]
+             (each stack has its own; e.g. 6, 12, 18, 24, 36)
+  M[k]       commitment months of reserved plan k:
+             M[1-year reservation] = 12, M[3-year reservation] = 36 [months]
+  B_R        maximum money accepted to be committed in reservations.
+             The user does not fix it once: it is varied to draw the
+             frontier (section 6). Without a cap, B_R = infinity.   [EUR]
+
+4.2 From the provider (per machine i and plan k)
+
+  CPU[i]     vCPUs of the machine                                 [vCPU]
+  RAM[i]     RAM memory                                             [GB]
+  GPU[i]     number of dedicated GPUs (0 if it has none)           [GPU]
+  VRAM[i]    memory per GPU                                         [GB]
+  Vc[i]      CPU speed factor relative to a reference machine
+             (1 = as fast, 2 = twice as fast)                        [-]
+  Vg[i]      GPU speed factor relative to a reference GPU (only
+             machines with a GPU)                                    [-]
+  C[i,k]     hourly price of machine i with plan k              [EUR/h]
+             For reservations: hourly equivalent of the commitment
+             (total cost of the term / 730*M[k] hours). The
+             reservation is paid for full terms (see CR in 4.4).
+  W[i,k]     average wait until the machine is available (queue,
+             start-up). Fixed value (heuristic).                     [h]
+  rho[i,k]   interruption rate (interruptions per hour)
+             (0 in every plan except interruptible)                [1/h]
+
+4.3 From the user (per program j)
+
+  cpu[j]     vCPUs needed by each copy                            [vCPU]
+  ram[j]     RAM needed by each copy                                [GB]
+  gpu[j]     dedicated GPUs per copy (0 if it needs none)          [GPU]
+  vram[j]    minimum GPU memory per GPU                             [GB]
+  T[j]       duration of one run on the reference machine
+             (jobs only)                                             [h]
+  R[j]       number of runs WITHIN THE HORIZON P (jobs only)      [runs]
+  L[j]       deadline of each run, including the wait
+             (jobs only)                                             [h]
+  c[j]       how often (in hours) the job saves its progress
+             (checkpoint). If it does not save its progress,
+             c[j] = infinity (in practice, a number larger than any
+             d[j,i]). (only jobs with int[j] = 1)                    [h]
+  sim[j]     1 if the Q[j] copies of the job run at the same time at
+             a fixed moment (e.g. peak copies, parallel training); 0
+             if the job is flexible and can run in any free slot
+             (jobs only)                                         {0,1}
+  int[j]     1 if it tolerates interruptions (jobs only)         {0,1}
+  S[j]       1 if it is a continuous (24/7) service              {0,1}
+  Q[j]       number of identical copies it needs. For services,
+             copies on during the whole horizon; for jobs, each copy
+             runs R[j] times for T[j] hours                    [copies]
+  D[j]       1 if its copies can be split among different machines
+             and plans; 0 if they must all go on the same machine
+             type with the same plan                             {0,1}
+  aa[j]      1 if the copies of a service must go on different
+             machines (so that one failure does not take all of them
+             down). It only applies between copies of the SAME
+             program; to separate or join different programs, E and
+             G are used.                                         {0,1}
+  Qmin[j]    (OPTIONAL) copies of a job that must go on reliable
+             plans                                              [copies]
+
+About P, T[j] and R[j]:
+  The horizon P is the period, in months, during which the stack will
+  be active. R[j] is how many times the job runs within that horizon
+  and T[j] how long each run lasts. Examples with P = 12:
+    - Nightly process of 2 h:  T = 2,  R = 365  ->  730 h in the horizon
+    - Training of 50 h:        T = 50, R = 4    ->  200 h in the horizon
+    - One-off simulation:      T = 10, R = 1    ->   10 h in the horizon
+  The same nightly process with P = 6 would have R = 182.5
+  (365 * 6/12), and with P = 24, R = 730. R must be consistent with P:
+  the user sets it or it is computed as (runs per month) * P. It may
+  not be an integer: it is a parameter (average number of runs), not a
+  variable.
+  For a single job, a reservation pays off against on demand if the
+  cost of its hours on demand is higher than the cost of the
+  reservation:  R * d * C[i,on demand] > CR[i,k]. If P is a multiple
+  of M[k] and the reservation costs 65% of on demand, this means using
+  the machine more than 65% of the horizon (R*d / H > 0.65).
+
+4.4 Derived parameters (computed BEFORE optimizing)
+
+  Hours of the horizon:
+    H = 730 * P                                                    [h]
+    (730 = 8760 / 12 hours per month; P = 12 -> H = 8760)
+
+  Reservation terms that have to be bought to cover the horizon:
+    tau[k] = ceil(P / M[k])                              for k in K^R
+
+  Cost of one reserved machine (full terms are paid):
+    CR[i,k] = 730 * M[k] * tau[k] * C[i,k]       for i, k in K^R  [EUR]
+
+    Examples:
+      P = 12, 1-year reservation: tau = 1  ->  CR = 8,760 h  * C
+      P = 12, 3-year reservation: tau = 1  ->  CR = 26,280 h * C  (the
+                              36 months are paid although the stack
+                              lasts 12)
+      P = 18, 1-year reservation: tau = 2  ->  CR = 17,520 h * C  (two
+                              terms)
+      P = 24, 3-year reservation: tau = 1  ->  CR = 26,280 h * C
+    If P is a multiple of M[k], CR = H * C[i,k].
+
+  Hardware compatibility:
+    A[j,i] = 1  if  CPU[i] >= cpu[j]  and  RAM[i] >= ram[j]
+                and GPU[i] >= gpu[j]  and  VRAM[i] >= vram[j]
+    A[j,i] = 0  otherwise
+  (a copy has to fit entirely in one machine)
+
+  Duration of one run of a job on machine i:
+    d[j,i] = T[j] / Vc[i]     if gpu[j] = 0   (CPU job)
+    d[j,i] = T[j] / Vg[i]     if gpu[j] > 0   (GPU job)
+                                                       for j in J^T
+
+  Effective duration with plan k (includes the work lost to
+  interruptions):
+    cc[j,i]  = min(c[j], d[j,i])        (segment between checkpoints)
+    ns[j,i]  = floor(d[j,i] / cc[j,i])  (number of full segments)
+    rs[j,i]  = d[j,i] - ns[j,i]*cc[j,i] (what is left in the last
+                                         segment, between 0 and cc)
+    f(t, rho) = (exp(rho * t) - 1) / rho    (and f(t, 0) = t)
+
+    d_ef[j,i,k] = ns[j,i] * f(cc[j,i], rho[i,k]) + f(rs[j,i], rho[i,k])
+
+  Where it comes from: the run is split into segments separated by
+  checkpoints. Each segment is repeated until it finishes without an
+  interruption (after an interruption the job goes back to the last
+  checkpoint). With random interruptions at a constant rate rho
+  (Poisson process), the expected time to complete a segment of
+  length t is f(t, rho) = (exp(rho*t) - 1) / rho. The ns full segments
+  and the last, shorter segment are added up.
+  Checks:
+    - On reliable plans (rho = 0), d_ef = d.
+    - If rho -> 0, f(t) -> t and d_ef -> d.
+    - If rho*cc is small, d_ef ~ d * (1 + rho*cc/2): on average half a
+      segment is lost per interruption.
+  Examples with d = 40 h:
+    rho = 0.0003/h, no checkpoints           -> d_ef = 40.2 h
+    rho = 0.05/h,   no checkpoints           -> d_ef = 127.8 h
+    rho = 0.05/h,   checkpoint every 4 h     -> d_ef =  44.3 h
+  d_ef is computed before optimizing: the model stays linear.
+
+  Maximum number of candidate machines for services:
+    Bmax[i,k] = sum_{j in J^S with A[j,i] = 1} Q[j]     for i, k in K^F
+  (one machine per copy is never exceeded; if no service fits in i,
+  B[i,k] is empty)
+
+
+----------------------------------------------------------------------
+5. VARIABLES
+----------------------------------------------------------------------
+
+  x[j,i,k]    number of copies of program j on machine i with plan k
+                                                         integer >= 0
+  u[j,i,k]    1 if the NON-divisible program j (D[j] = 0) goes
+              entirely to the combination (i,k)                binary
+  y[j,i,k,b]  number of copies of service j on candidate machine b of
+              type i with plan k (j in J^S, k in K^F)    integer >= 0
+  z[i,k,b]    1 if candidate machine b of type i with plan k is used
+              (and therefore paid for or taking a reservation) binary
+  v[j,i,k,b]  1 if service j (j in J^V) has at least one copy on
+              candidate machine b of type i with plan k        binary
+  m[i,k]      number of machines of type i with plan k (k in K^F)
+              used by services (= sum_b z[i,k,b])        integer >= 0
+  n[i,k]      number of machines of type i bought with reserved plan
+              k (k in K^R)                               integer >= 0
+
+
+----------------------------------------------------------------------
+6. OBJECTIVE FUNCTIONS
+----------------------------------------------------------------------
+
+Objective 1. Total cost over the horizon of the stack [EUR]:
+
+  Z1 =  sum_{i} sum_{k in K^R}  CR[i,k] * n[i,k]
+          (reservations: full terms are paid, whether used or not)
+
+      + sum_{i}  H * C[i,on demand] * m[i,on demand]
+          (on-demand machines for services: on during the whole
+           horizon)
+
+      + sum_{j in J^T} sum_{i} sum_{k not in K^R}
+              R[j] * d_ef[j,i,k] * C[i,k] * x[j,i,k]
+          (jobs on demand or interruptible: what is used is paid)
+
+Services and jobs on reservations do not appear separately: their cost
+is already in n.
+
+Why CR and not H*C: if only H*C[i,k] were charged, the model would see
+the 3-year reservation as the cheapest even if the stack lasts 12
+months, when in fact 36 months have to be paid. With CR, the model
+compares what is really paid and discards by itself the commitments
+that do not pay off.
+
+Note: the cost of data transfer does not appear: to the internet it is
+the same whatever the model chooses, and between machines of the same
+region it is assumed negligible (assumption, section 10).
+
+Note: to compare stacks with different P, the annualised cost is used
+(cost * 12 / P).
+
+Objective 2. Money committed in reservations [EUR]:
+
+  Z2 =  sum_{i} sum_{k in K^R}  CR[i,k] * n[i,k]
+
+It is the part of Z1 that is paid no matter what: it measures the risk
+and the lack of flexibility. The two objectives conflict: lowering Z1
+usually needs more reservations (more Z2), and lowering Z2 forces the
+use of on demand (more Z1).
+
+Bi-objective problem:   min (Z1, Z2)   subject to (1)-(10)
+
+Why not the weighted sum (parametric programming):
+  min Z1 + lambda * Z2, varying the weight lambda >= 0 ("how much I
+  penalize each committed euro"). With a test stack (24 months, 19
+  values of lambda between 0 and 3) it only gives the TWO EXTREMES:
+  with lambda <= 0.55 it reserves everything and with lambda >= 0.6 it
+  reserves nothing. The intermediate options (e.g. reserving only one
+  small machine) do not appear with any weight: with integer
+  variables, the weighted sum only finds the points of the frontier
+  that lie on its convex hull, and here the points are almost aligned.
+
+Method: a commitment budget.
+  The cost Z1 is minimized and the committed money Z2 becomes a budget
+  constraint, just like the budget B of the knapsack problem:
+
+    min Z1   subject to  (1)-(10)  and  (11) Z2 <= B_R
+
+  Moving the budget B_R goes through every option. With the same test
+  stack it gave 8 points instead of 2.
+
+  Procedure:
+    a) Solve without a cap (B_R = infinity): minimum cost Z1* and its
+       commitment Z2*. It is the "cheapest" extreme.
+    b) Solve with B_R = 0: no reservations, everything on demand or
+       interruptible. It is the "most flexible" extreme. It is always
+       feasible if every program can go on demand.
+    c) Go through the frontier point by point: starting from a), set
+       B_R = (Z2 of the last point) - delta, solve, and repeat until
+       b) is reached. delta is a small amount (e.g. 1 EUR): it forces
+       a little less commitment than in the previous point. Since
+       there is a finite number of combinations of reservations, this
+       gives ALL the points of the frontier, without skipping any.
+       (Faster but approximate alternative: a grid of 20-30 values of
+       B_R between 0 and Z2*.)
+    d) Second pass at each point: fix Z1 at the value obtained and
+       minimize Z2. This way, if several solutions have the same cost,
+       the one that commits the least money is kept (it avoids
+       "weakly dominated" points, which are not really on the
+       frontier).
+
+  Result: the Pareto frontier, that is, the solutions where the cost
+  cannot be lowered without committing more money, and the commitment
+  cannot be lowered without raising the cost. Since n is an integer,
+  the frontier is a set of points (steps), not a continuous curve.
+
+  Reading for the decision maker:
+    - The slope between two points is the PRICE OF FLEXIBILITY: how
+      many euros of extra total cost each euro that is no longer
+      committed costs.
+    - If the curve has an elbow (the first committed euros save a lot
+      and the last ones almost nothing), the elbow is a natural
+      recommendation. If it is almost straight, every reservation saves
+      a similar amount and the choice only depends on the risk that is
+      accepted. Its shape depends on the data: it is a result, not an
+      assumption.
+
+
+----------------------------------------------------------------------
+7. CONSTRAINTS
+----------------------------------------------------------------------
+
+(1) All copies assigned
+      sum_{i,k} x[j,i,k] = Q[j]                          for all j
+    Each program gets exactly the copies it needs.
+
+(2) Non-divisible programs: all copies together
+      x[j,i,k] = Q[j] * u[j,i,k]          for all j with D[j]=0, i, k
+      sum_{i,k} u[j,i,k] = 1               for all j with D[j]=0
+    Only one combination (i,k) can receive copies, and it receives all
+    of them.
+
+(3) Hardware compatibility
+      x[j,i,k] <= Q[j] * A[j,i]                  for all j, i, k
+    A copy only goes to machines where it fits entirely.
+
+(4) Deadline of the jobs
+      x[j,i,k] = 0  if  W[i,k] + d_ef[j,i,k] > L[j]
+                                               for all j in J^T, i, k
+    A machine or plan with which the job does not finish on time is not
+    chosen. The comparison uses the EXPECTED duration: on
+    interruptible plans, finishing on time is likely, not certain.
+
+(5) Interruptible plans
+      x[j,i,k] = 0                      for all j in J^S, k in K^S
+      sum_{i} x[j,i,k] <= Q[j] * int[j]      for all j in J^T, k in K^S
+    Services never go on interruptible plans; jobs only if they
+    tolerate it.
+
+(6) Exact packing of the services
+    Service machines are handled one by one: each copy goes to a
+    specific machine and what goes on each machine has to fit in it.
+
+  (6a) Split of the copies among machines
+      sum_{b in B[i,k]} y[j,i,k,b] = x[j,i,k]
+                                       for all j in J^S, i, k in K^F
+    The copies of j assigned to type i with plan k are placed on
+    specific machines of that type and plan.
+
+  (6b) Capacity of each machine
+      sum_{j in J^S} cpu[j] * y[j,i,k,b] <= CPU[i] * z[i,k,b]
+      sum_{j in J^S} ram[j] * y[j,i,k,b] <= RAM[i] * z[i,k,b]
+      sum_{j in J^S} gpu[j] * y[j,i,k,b] <= GPU[i] * z[i,k,b]
+                                  for all i, k in K^F, b in B[i,k]
+    If machine b is not used (z = 0), it cannot receive anything. If it
+    is used (z = 1), what it carries fits in CPU, RAM and GPU. VRAM is
+    already guaranteed by A (it is per GPU, and each copy uses whole
+    GPUs).
+
+  (6c) Number of open machines
+      m[i,k] = sum_{b in B[i,k]} z[i,k,b]         for all i, k in K^F
+
+  (6d) Symmetry breaking
+      z[i,k,b] >= z[i,k,b+1]        for all i, k in K^F, b < Bmax[i,k]
+    The candidate machines are identical: machine 1 must be used
+    before machine 2, 2 before 3... This way the solver does not
+    explore solutions that only differ in the numbering. It does not
+    change the optimum, it only makes the search faster.
+
+(7) Copies on different machines (anti-affinity)
+      y[j,i,k,b] <= z[i,k,b]
+                  for all j in J^S with aa[j]=1, i, k in K^F, b in B[i,k]
+    Since z is binary, each machine carries at most one copy of j. It
+    is linear: it is an upper bound on a variable.
+
+    Example: two copies of a database (4 GB, aa = 1) and an API (4 GB)
+    on machines of 8 GB. The solution is 2 machines: [DB-1 + API] and
+    [DB-2]. (6b) allows the DB and the API together (8 <= 8) and (7)
+    prevents the two DBs from going together.
+
+(7b) Presence of a service on a machine
+      v[j,i,k,b] <= y[j,i,k,b] <= Q[j] * v[j,i,k,b]
+                         for all j in J^V, i, k in K^F, b in B[i,k]
+    It makes v mean exactly "there is at least one copy of j on
+    machine b": if y >= 1, the right inequality forces v = 1; if
+    y = 0, the left one forces v = 0. Q[j] is the maximum number of
+    copies j can have, so it is the natural bound, not a "very large
+    M".
+    Why v is needed: "not together" and "if one is there, so is the
+    other" are logical conditions on whether a service IS or IS NOT on
+    a machine, and the y count copies (0, 1, 2...). With v, which can
+    only be 0 or 1, those conditions are written linearly.
+    Both inequalities are needed: without the left one, in (7d) the
+    solver could set v[j'] = 1 without placing any copy of j' and
+    "meet" the affinity rule falsely.
+
+(7c) Incompatible services (do not share a machine)
+      v[j,i,k,b] + v[j',i,k,b] <= z[i,k,b]
+                         for all (j,j') in E, i, k in K^F, b in B[i,k]
+    Each open machine can host j or j', but not both; if the machine is
+    closed (z = 0), neither.
+    Relation with (7): anti-affinity aa[j] is the same idea applied to
+    a program and itself.
+
+    Example: with E = {(Database, Web API)} and a machine of 8 vCPU and
+    64 GB, although the DB (4 vCPU, 32 GB) and one copy of the API
+    (2 vCPU, 4 GB) would fit together, the model puts them on different
+    machines.
+
+(7d) Services that must go together
+      v[j,i,k,b] <= v[j',i,k,b]
+                         for all (j,j') in G, i, k in K^F, b in B[i,k]
+    If there is a copy of j on machine b, there must also be at least
+    one copy of j' on that same machine. Since b belongs to a specific
+    type i and plan k, j and j' end up on the same machine type and
+    with the same plan, and the capacity (6b) checks that both fit.
+
+    Example: with G = {(Redis cache, Web API)} and the API with 3
+    copies on different machines (aa = 1), the cache goes on one of the
+    3 machines of the API (the one with room), not on a separate
+    machine.
+    Consequence to bear in mind: if each copy of the API needed its own
+    cache, the pair would be (Web API, Redis cache) and the cache would
+    need at least 3 copies; with 1 copy the problem would be infeasible
+    (detected before optimizing, see below).
+
+    (7c) and (7d) only affect services: jobs already take a whole
+    machine while they run and never share with services.
+
+(8) Capacity of the reservations
+      H * m[i,k] + sum_{j in J^T} R[j] * d_ef[j,i,k] * x[j,i,k]
+                                      <= H * n[i,k]   for all i, k in K^R
+    The reserved machines cover the whole horizon (tau[k] terms last at
+    least P months) and are shared between services (which take a
+    machine during the whole horizon) and hours of jobs (a pool of
+    hours with what is left). On reservations rho = 0, so d_ef = d.
+
+(8b) Simultaneous jobs on reservations
+      n[i,k] >= m[i,k] + sum_{j in J^T with sim[j]=1} x[j,i,k]
+                                                 for all i, k in K^R
+    The pool of hours (8) only counts total hours. The copies of a
+    simultaneous job run at the same time and, in the worst case, also
+    at the same time as the copies of the other simultaneous jobs. At
+    that moment each copy needs its own reserved machine, besides the
+    ones taken by the services. The sum covers both situations: several
+    copies of the same job and several different jobs at once.
+    Example 1: 4 peak copies of 8 h a day (sim = 1). In hours they add
+    up to 4 * 8 * 365 = 11,680 h, which fit in 2 reservations
+    (17,520 h), but at peak time 4 machines are needed at once: (8b)
+    forces n >= m + 4. Without (8b) the model would buy 2 and 2 would
+    be missing at the peak.
+    Example 2: two simultaneous jobs of 2 copies each on the same
+    reservation. With one constraint per job, n >= m + 2 would be
+    enough; with the sum, n >= m + 4, which is what is needed if they
+    coincide.
+    For a single copy it is not needed: if there are hours of jobs on
+    the reservation, (8) already forces n >= m + 1 (n and m are
+    integers).
+    It is a conservative bound: if two simultaneous jobs never coincide
+    (one by day and the other at night), (8b) may reserve more machines
+    than needed. Jobs with sim = 0 are flexible: they are placed in the
+    free slots and only count in the pool of hours (8).
+
+(9) (OPTIONAL) Minimum number of reliable copies for jobs
+      sum_{i} sum_{k in K^F} x[j,i,k] >= Qmin[j]       for all j in J^T
+
+(10) Domain
+      x, y, m, n integer >= 0;  u, z, v in {0,1}
+
+(11) Commitment budget
+      sum_{i} sum_{k in K^R} CR[i,k] * n[i,k] <= B_R
+    The money committed in reservations does not exceed B_R. Varying
+    B_R draws the cost-commitment frontier (section 6). With
+    B_R = infinity it does not limit anything and the minimum-cost
+    solution is obtained.
+
+Constraints (3), (4) and (5) only depend on parameters: they are
+applied before optimizing by removing the forbidden combinations.
+
+Infeasibility checks beforehand (before calling the solver, so the
+user is told WHAT fails instead of just "infeasible"):
+  - A program with no admissible combination (i,k) after the filters
+    (e.g. a job whose deadline L is shorter than W + d_ef on every
+    machine).
+  - The same pair in E and in G (they must be apart and together at
+    the same time).
+  - (j,j') in G with aa[j] = 1 and Q[j'] < Q[j]: each copy of j is on
+    a different machine and each one needs its copy of j'.
+  - (j,j') in G with no machine type where one copy of j and one of j'
+    fit together (sum of cpu, ram and gpu).
+  - (j,j') in G with D[j] = 0 or D[j'] = 0 and no combination (i,k)
+    admissible for both.
+They are necessary conditions, not sufficient ones: if they pass and
+the solver still finds no solution, it is a combination of rules
+(e.g. chains of E and G) and it is reported as such.
+
+Why the model is linear: CR, d_ef, A, H and Bmax are parameters
+computed beforehand; the objective and the constraints only contain
+products of a parameter and a variable, and the logical conditions
+(non-divisible, incompatible, together) are written with binary
+variables (u, z, v).
+
+
+----------------------------------------------------------------------
+8. HOW VARIABLE LOAD AND PEAKS ARE HANDLED
+----------------------------------------------------------------------
+
+The model does NOT assume that the program uses 100% of the machine.
+In the cloud, with these plans, what is paid is having the machine on,
+not the actual use. For this reason, in cost, the model is correct even
+if the load varies.
+
+Peaks enter when SIZING (cpu, ram and Q given by the user):
+
+  a) Size for the peak: every copy as a service.
+  b) Base + peak layers (recommended): the copies that are always
+     needed go as a service; the peak copies, as jobs with the typical
+     duration of the peak. E.g.: 2 copies always and 6 during 8 h a
+     day -> 2 service copies + 4 job copies with T = 8,
+     R = 365 * P/12 (R = 365 if P = 12), int = 0 and sim = 1 (the 4
+     peak copies are on at the same time).
+  c) Safety margin: size for 120% of the expected peak.
+
+
+----------------------------------------------------------------------
+9. A PARTICULAR CASE: LLMs
+----------------------------------------------------------------------
+
+  - Training / fine-tuning: job with a GPU and high VRAM; c[j] is the
+    checkpoint interval of the training.
+  - Batch inference: job with a GPU, loose deadline, int = 1.
+  - Serving a model: service with Q copies (computed from the
+    throughput that meets the target latency), aa = 1 for redundancy.
+    Several copies can share a machine with several GPUs if aa is not
+    required.
+  - Model that does not fit in one GPU: gpu[j] = GPUs per copy.
+  - Demand that varies during the day: base + peak layers (section 8).
+
+
+----------------------------------------------------------------------
+10. ASSUMPTIONS
+----------------------------------------------------------------------
+
+  - Average wait W[i,k] fixed per machine and plan.
+  - Interruptions as a Poisson process with constant rate rho; after an
+    interruption, the job resumes from the last checkpoint with no
+    restart overhead or extra wait. Saving a checkpoint takes no time.
+    The expected cost is modelled, not each event.
+  - The provider always has machines available on demand and
+    interruptible (apart from the wait W); there are no quota limits.
+  - The deadline (4) is checked with the expected duration; on
+    interruptible plans it is not guaranteed with probability 1.
+  - Two speed factors per machine (Vc for CPU, Vg for GPU).
+  - Services do not use more resources for sharing a machine (no
+    operating-system overhead or interference).
+  - Jobs do not share machines: each copy takes a whole one while it
+    runs.
+  - Reservations as a pool of hours for flexible jobs (sim = 0): the
+    time at which each one runs is not decided, only that its hours fit
+    in what the services leave free.
+  - Simultaneous jobs (sim = 1) in the worst case: (8b) assumes that
+    all their copies, also those of different jobs, can be on at the
+    same time.
+  - Reservations paid for full terms (tau[k] = ceil(P / M[k])), with no
+    resale or cancellation, and without combining within the horizon a
+    reservation with on demand for the same machine.
+  - Each stack has its own horizon P, with H = 730*P.
+  - R[j] consistent with P: runs are counted within the horizon and
+    demand is assumed stable throughout it.
+  - Constant prices during the whole horizon (no inflation or tariff
+    changes). For interruptible, average price.
+  - Billing proportional to the time used (modelled in continuous
+    hours, with no rounding or minimum billing).
+  - Storage (disks) and transfer between machines of the same region
+    are not included in the cost.
+  - Reservations with no upfront payment.
+  - Prices of a single provider and region in each solve.
+  - Anti-affinity aa[j] separates copies of the same program; the
+    rules between different programs (separate: E; together: G) are
+    given explicitly by the user and are not deduced from anything
+    else.
+
+
+----------------------------------------------------------------------
+11. LIMITATIONS AND POSSIBLE EXTENSIONS
+----------------------------------------------------------------------
+
+  - Aggregated packing: replace (6a)-(6d) and (7) with
+      sum_{j in J^S} cpu[j] * x[j,i,k] <= CPU[i] * m[i,k]  (same for RAM, GPU)
+      m[i,k] >= x[j,i,k]                    for j with aa[j] = 1
+    It is a relaxation: it gives a lower bound on the cost and is
+    faster, but it can open fewer machines than needed (e.g. 3 copies
+    of an API of 2 vCPU with aa = 1 and a DB of 4 vCPU on machines of
+    4 vCPU: the aggregated version opens 3 and 4 are needed). This is
+    why the model uses exact packing.
+  - Amortized cost of reservations: charge H * C[i,k] (only the P
+    months of the horizon) instead of CR[i,k]. It underestimates the
+    commitment (e.g. with P = 12 it would pick the 3-year reservation
+    even when it costs more than on demand). It would only make sense
+    if the stack lived on after P or the reservation could be resold.
+  - Combining reservation and on demand within the horizon (e.g. with
+    P = 18: 1-year reservation + 6 months on demand): requires
+    splitting the horizon into periods.
+  - Deadline with a probability (chance constraint) on interruptible
+    plans.
+  - Time windows for simultaneous jobs: give each one its start time
+    and apply (8b) at each instant only to the jobs that are on at
+    that moment. It would avoid reserving too much when two
+    simultaneous jobs never coincide.
+  - Unexpected peaks: not seen; covered with on demand.
+  - Serverless: it can be cheaper for APIs with very little use.
+  - Savings plans and comparison of providers in the same model.
+  - Demand that changes within the horizon (e.g. month-on-month
+    growth): would require splitting the horizon into periods.
+  - Several projects optimized together: each project (with its own
+    P) is solved separately and the results are added up, so two
+    projects do not share machines or reservations. Optimizing them
+    together could save more, but with different P it forces the
+    horizon to be split into periods (a 36-month reservation shared by
+    a project of 6 and another of 24). With the same P it would be
+    enough to add a project index.
+
+
+----------------------------------------------------------------------
+12. DATA SOURCES
+----------------------------------------------------------------------
+
+  - Prices C[i,k]: public pricing pages and APIs of the provider (a
+    single region, with the date of the query).
+  - CPU, RAM, GPU, VRAM specifications: data sheets of the provider's
+    machine types.
+  - rho[i,k]: Azure publishes the eviction rate of each machine size on
+    its interruptible plan as the PROBABILITY p OF BEING EVICTED IN THE
+    NEXT HOUR, in bands (0-5%, 5-10%, 10-15%, 15-20%, 20+%).
+    Conversion to an hourly rate assuming a constant rate:
+    rho = -ln(1 - p). E.g.: p = 2.5% -> rho ~ 0.0253/h.
+    The rates per machine can only be seen with an Azure subscription;
+    according to DevZero (data of 2026-11-09), 95% of the machine
+    types of West Europe are in the lowest band. The centre of that
+    band (p = 2.5%) is used for every machine and the sensitivity
+    analysis goes through p from 0.1% to 30%.
+    (If the data came from AWS, which publishes the fraction f of
+    machines interrupted per month, it would be rho = -ln(1 - f) / 730.)
+  - Vc[i], Vg[i]: frequencies from the Azure data sheets (CPU) and
+    computing power and memory bandwidth from the NVIDIA data sheets
+    (GPU).
+  - W[i,k], c[j]: stated assumptions.
+  - P and example stacks: defined by us as representative, justified
+    cases.

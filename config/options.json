@@ -1,0 +1,7 @@
+{
+  "format_version": 1,
+  "commitment_curve": {
+    "compute": true,
+    "step_eur": 1.0
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format_version": 1,
+  "provider": "Azure",
+  "region": "westeurope",
+  "currency": "EUR",
+  "query_date": null,
+  "source": "ILLUSTRATIVE PRICES to test the format. To be replaced with prices from the Azure Retail Prices API.",
+  "illustrative_prices": true,
+  "speed_reference": {"cpu": "D4s_v5", "gpu": "NVIDIA A10"},
+
+  "plans": {
+    "on_demand":   {"type": "on_demand"},
+    "reserved_1y": {"type": "reserved", "months": 12},
+    "reserved_3y": {"type": "reserved", "months": 36},
+    "spot":        {"type": "interruptible"}
+  },
+
+  "default_wait_h": {
+    "on_demand": 0.05,
+    "reserved_1y": 0.0,
+    "reserved_3y": 0.0,
+    "spot": 0.25
+  },
+
+  "machines": [
+    {"id": "D2s_v5",  "family": "general_purpose", "cpu": 2,  "ram_gb": 8,   "gpu": 0, "vram_gb": 0,  "cpu_speed": 1.0, "gpu_speed": null,
+     "price_per_h": {"on_demand": 0.105, "reserved_1y": 0.066, "reserved_3y": 0.042, "spot": 0.021},
+     "interruption_rate_per_h": 0.0003},
+    {"id": "D4s_v5",  "family": "general_purpose", "cpu": 4,  "ram_gb": 16,  "gpu": 0, "vram_gb": 0,  "cpu_speed": 1.0, "gpu_speed": null,
+     "price_per_h": {"on_demand": 0.210, "reserved_1y": 0.132, "reserved_3y": 0.084, "spot": 0.042},
+     "interruption_rate_per_h": 0.0003},
+    {"id": "D8s_v5",  "family": "general_purpose", "cpu": 8,  "ram_gb": 32,  "gpu": 0, "vram_gb": 0,  "cpu_speed": 1.0, "gpu_speed": null,
+     "price_per_h": {"on_demand": 0.420, "reserved_1y": 0.265, "reserved_3y": 0.168, "spot": 0.084},
+     "interruption_rate_per_h": 0.0003},
+    {"id": "E4s_v5",  "family": "memory",          "cpu": 4,  "ram_gb": 32,  "gpu": 0, "vram_gb": 0,  "cpu_speed": 1.0, "gpu_speed": null,
+     "price_per_h": {"on_demand": 0.280, "reserved_1y": 0.176, "reserved_3y": 0.112, "spot": 0.056},
+     "interruption_rate_per_h": 0.0003},
+    {"id": "E8s_v5",  "family": "memory",          "cpu": 8,  "ram_gb": 64,  "gpu": 0, "vram_gb": 0,  "cpu_speed": 1.0, "gpu_speed": null,
+     "price_per_h": {"on_demand": 0.560, "reserved_1y": 0.353, "reserved_3y": 0.224, "spot": 0.112},
+     "interruption_rate_per_h": 0.0003},
+    {"id": "F16s_v2", "family": "compute",         "cpu": 16, "ram_gb": 32,  "gpu": 0, "vram_gb": 0,  "cpu_speed": 1.1, "gpu_speed": null,
+     "price_per_h": {"on_demand": 0.750, "reserved_1y": 0.473, "reserved_3y": 0.300, "spot": 0.150},
+     "interruption_rate_per_h": 0.0005},
+    {"id": "NC4as_T4_v3",     "family": "gpu",     "cpu": 4,  "ram_gb": 28,  "gpu": 1, "vram_gb": 16, "cpu_speed": 1.0, "gpu_speed": 0.5,
+     "price_per_h": {"on_demand": 0.580, "reserved_1y": 0.365, "reserved_3y": 0.232, "spot": 0.116},
+     "interruption_rate_per_h": 0.002},
+    {"id": "NV36ads_A10_v5",  "family": "gpu",     "cpu": 36, "ram_gb": 440, "gpu": 1, "vram_gb": 24, "cpu_speed": 1.0, "gpu_speed": 1.0,
+     "price_per_h": {"on_demand": 3.600, "reserved_1y": 2.268, "reserved_3y": 1.440, "spot": 0.720},
+     "interruption_rate_per_h": 0.002},
+    {"id": "NC24ads_A100_v4", "family": "gpu",     "cpu": 24, "ram_gb": 220, "gpu": 1, "vram_gb": 80, "cpu_speed": 1.0, "gpu_speed": 3.0,
+     "price_per_h": {"on_demand": 4.000, "reserved_1y": 2.520, "reserved_3y": 1.600, "spot": 0.800},
+     "interruption_rate_per_h": 0.003,
+     "wait_h": {"spot": 1.0}}
+  ]
+}

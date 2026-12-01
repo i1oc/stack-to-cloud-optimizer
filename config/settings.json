@@ -1,0 +1,16 @@
+{
+  "format_version": 1,
+  "solver": {
+    "name": "gurobi_direct",
+    "time_limit_s": 300,
+    "mip_gap": 0.0001,
+    "threads": 0,
+    "show_log": false
+  },
+  "paths": {
+    "catalogs_dir": "data/catalogs",
+    "stacks_dir": "data/stacks",
+    "results_dir": "results",
+    "default_catalog": "data/catalogs/azure_westeurope.json"
+  }
+}
